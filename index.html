@@ -287,6 +287,32 @@
   .details .body p { color: var(--ink-dim); max-width: 36rem; margin: 0 0 .9rem; }
   .details .body .minirow { margin: 1rem 0; }
   .details .verdict { font-family: 'Lora', Georgia, serif; font-style: italic; color: var(--ink); margin: .5rem 0 0; }
+
+  /* ---------------- launch/pro: the amp, tablets, the chord map (DRAFT) ---------------- */
+  /* a tablet screenshot is landscape: the placeholder's box, 4:3 */
+  .ph.wide { aspect-ratio: 4 / 3; max-width: 520px; }
+  .pair.wide-pair { grid-template-columns: 1fr; }
+  @media (min-width: 860px) { .pair.wide-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; } .pair.wide-pair .ph { max-width: 520px; } }
+  /* the signal chain: four plain steps, words not a picture */
+  .chain {
+    list-style: none; margin: 0; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem;
+  }
+  .chain li {
+    font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+    border: 1px solid var(--hair-lit); border-radius: var(--r-control); padding: .45rem .8rem;
+    background: var(--raise);
+  }
+  .chain li + li::before { content: "\2192"; color: var(--copper); margin: 0 .7rem 0 -.2rem; letter-spacing: 0; }
+  .chain-note { margin: .9rem 0 0; font-size: .82rem; color: var(--ink-faint); line-height: 1.5; text-align: center; }
+  .voices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-top: 1.1rem; }
+  .voice { background: var(--raise); border: 1px solid var(--hair); border-radius: var(--r-card); padding: .7rem .5rem; text-align: center; }
+  .voice b { display: block; font-family: 'Lora', Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.05rem; color: var(--ink); }
+  .map-foot { padding-top: .4rem; }
+  .tier.pro { border-color: var(--copper-mid); }
+  .tier-price { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--ink); margin: 0 0 .2rem; }
+  .trial { margin: .9rem 0 0; padding: .7rem .8rem; border: 1px dashed var(--copper-mid); border-radius: var(--r-control); font-size: .85rem; line-height: 1.5; color: var(--ink); }
+  .trial small { display: block; color: var(--ink-faint); font-size: .78rem; margin-top: .2rem; }
   .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 </style>
 </head>
@@ -415,6 +441,34 @@
     </div>
   </section>
 
+  <!--
+    launch/pro — THE CHORD MAP. DRAFT, every word, for the owner's approval
+    (2026-11-28). App: features/name/map on feature/combined (EXPLORE_MAP,
+    still dev only there): the KEY view, SKETCHES (save, list, backup).
+    Free in Standard, every tuning with the unlock (the owner's brief).
+    No generated figure yet: tools/build-visuals.mjs has no map renderer, so
+    a screenshot placeholder holds the place.
+  -->
+  <section class="feat" id="chord-map">
+    <p class="eyebrow">Chord map <span class="tag">New</span></p>
+    <h2>Know one shape for a chord, and nowhere else to play it?</h2>
+    <div class="pair">
+      <div class="feat-body">
+        <p><strong>Any chord, everywhere it falls on the neck, in any tuning.</strong> Tap a chord and the map lights up every place you can play it, from the nut to the top fret.</p>
+        <p>Switch to the key view and the whole key is on the neck, home note marked, so you can see where its chords sit among its notes.</p>
+        <p>Found something you like? Keep it as a sketch and come back to it later.</p>
+        <p class="tier-foot map-foot">Free in Standard tuning. Every tuning with the unlock.</p>
+      </div>
+      <!-- PLACEHOLDER: the owner supplies this after the builds. Replace the whole div with an <img class="shot"> like the ones above. -->
+      <div class="ph" role="img" aria-label="Placeholder: chord map screenshot, to come">
+        <span class="ph-tag">Screenshot to come</span>
+        <span class="ph-title">The chord map</span>
+        <span class="ph-what">One chord lit across the whole neck, in an open tuning. Second choice: the key view.</span>
+        <span class="ph-file">assets/shots/v4-chord-map.webp · 600&times;1228</span>
+      </div>
+    </div>
+  </section>
+
   <section class="feat" id="scales">
     <p class="eyebrow">Scales</p>
     <h2>Know a scale in Standard, and lose it the moment you retune?</h2>
@@ -525,6 +579,72 @@
     </div>
   </section>
 
+  <!--
+    launch/pro — THE PRACTICE AMP AND PLUG-IN MODE. DRAFT, every word, for
+    the owner's approval (2026-11-28). App: src/audio/amp and features/amp on
+    feature/combined; the three voices are ampModel's clean, crunch and lead.
+    The app's own Pro line calls the amp "Experimental" (proWords.ts,
+    PRO_INCLUDED): the page does not, yet; the owner to decide. The Lightning
+    line is the owner's, word for word. No amp or interface brands, no artists.
+  -->
+  <section class="feat" id="amp">
+    <p class="eyebrow">Practice amp &amp; plug-in mode <span class="tag">Pro</span></p>
+    <h2>Want to play loud at midnight without waking anyone?</h2>
+    <div class="pair">
+      <div class="panel">
+        <p class="sub-h">Plug in</p>
+        <ol class="chain" aria-label="How to plug in">
+          <li>Guitar</li>
+          <li>USB audio interface</li>
+          <li>Phone or tablet</li>
+          <li>Headphones</li>
+        </ol>
+        <p class="chain-note">Lightning iPhones and iPads need Apple&rsquo;s Lightning to USB&nbsp;3 Camera Adapter.</p>
+        <div class="voices">
+          <div class="voice"><b>Clean</b></div>
+          <div class="voice"><b>Crunch</b></div>
+          <div class="voice"><b>Lead</b></div>
+        </div>
+      </div>
+      <!-- PLACEHOLDER: the owner supplies this after the builds. Replace the whole div with an <img class="shot">. -->
+      <div class="ph" role="img" aria-label="Placeholder: practice amp screenshot, to come">
+        <span class="ph-tag">Screenshot to come</span>
+        <span class="ph-title">The practice amp</span>
+        <span class="ph-what">The amp screen with a voice chosen and the input level showing a guitar plugged in.</span>
+        <span class="ph-file">assets/shots/v4-amp.webp · 600&times;1228</span>
+      </div>
+    </div>
+    <div class="feat-body">
+      <p><strong>Plug your guitar into your phone and hear it through your headphones</strong>, with three amp voices: clean, crunch and lead.</p>
+      <p>Plugged in, Sitka reads quicker runs and legato on every string.</p>
+      <p>Try the amp free for 7 days. Nothing is charged.</p>
+    </div>
+  </section>
+
+  <!--
+    launch/pro — TABLETS. DRAFT, every word, for the owner's approval
+    (2026-11-28). App: supportsTablet in app.json on feature/combined
+    (feature/ipad merged in). The App Store buttons still read "Coming soon":
+    if the iPad build is not live on launch day, this section needs a word.
+  -->
+  <section class="feat" id="tablets">
+    <p class="eyebrow">Tablets <span class="tag">New</span></p>
+    <h2>Want the whole neck bigger than your phone?</h2>
+    <div class="pair wide-pair">
+      <div class="feat-body">
+        <p><strong>Sitka runs on iPad and Android tablets.</strong> The neck, the chord diagrams and your lyrics, on the bigger screen.</p>
+        <p>Prop it on a music stand and play.</p>
+      </div>
+      <!-- PLACEHOLDER: the owner supplies this after the builds (landscape). Replace the whole div with an <img class="shot"> sized to the image. -->
+      <div class="ph wide" role="img" aria-label="Placeholder: tablet screenshot, to come">
+        <span class="ph-tag">Screenshot to come</span>
+        <span class="ph-title">Sitka on a tablet</span>
+        <span class="ph-what">A tablet in landscape: the chords or the chord map using the full width.</span>
+        <span class="ph-file">assets/shots/v4-tablet.webp · landscape, e.g. 1600&times;1200</span>
+      </div>
+    </div>
+  </section>
+
   <section class="feat" id="also">
     <p class="eyebrow">Also inside</p>
     <div class="also">
@@ -553,37 +673,53 @@
   <div class="divider rule" role="separator"><span></span></div>
 
   <!--
-    What is free, what is in the unlock, and what Pro will add. The Free and
-    One-time unlock lines are the store's, word for word: the two pricing
-    lines of store/play/listing-v2.md on store/play-v2 in the app repo,
-    APPROVED by the owner 2026-11-24 and checked there against
-    src/entitlement.ts. Change them only with the listing. Pro: PRO_GATED. No prices: the store localises them, and Pro has none yet.
-    No amp or interface pictures until they exist. DRAFT words, not yet approved.
+    launch/pro — PRICING. DRAFT, every word, for the owner's approval
+    (2026-11-28). The tiers are the owner's launch brief. They REPLACE the
+    Free and unlock lines approved 2026-11-24, which were the Play
+    listing's word for word (store/play/listing-v2.md): the listing has to
+    change with them, or the two will describe different products.
+    Prices: the unlock is US$12.99. Pro has no single price on purpose:
+    Play US$31.99, App Store US$34.99, so the page says "one-time purchase".
+    The trial is the owner's: 7 days of the amp, nothing charged.
   -->
   <section class="sect" id="pricing">
     <p class="eyebrow">What it costs</p>
-    <h2>Free to use, one unlock if you want more</h2>
+    <h2>Free to start. Pay once, if you want more.</h2>
     <div class="tiers">
       <div class="tier">
         <h3>Free</h3>
         <p class="tier-terms">No account, no ads.</p>
-        <p class="tier-line">The tuner and all 52 tunings, chord browsing with the best shape for your tuning and its theory, major, minor and pentatonic scales on the neck, finger drills, the metronome, songwriting with a rhyme dictionary, and the voice trainer, plus a taste of the play-along, scale practice, the note finder and Phrases.</p>
+        <ul class="mark-list">
+          <li>The tuner and all 52 tunings</li>
+          <li>The metronome</li>
+          <li>Songwriting</li>
+          <li>The chord map in Standard tuning</li>
+        </ul>
       </div>
       <div class="tier">
-        <h3>One-time unlock</h3>
-        <p class="tier-terms">No subscription.</p>
+        <h3>Unlock</h3>
+        <p class="tier-price">US$12.99</p>
+        <p class="tier-terms">One-time purchase. No subscription.</p>
         <p class="tier-lead">Everything in Free, plus:</p>
-        <p class="tier-line">Custom tunings and capture, every shape for every chord, the full play-along, scale practice and note finder, the blues scale, modes and harmonic minor, Across the neck, every phrase plus chains and the lick generator, Finger focus and graded voice sessions.</p>
+        <ul class="mark-list">
+          <li>Chord shapes worked out for your tuning</li>
+          <li>Custom tunings, and capture by ear</li>
+          <li>The chord map in every tuning</li>
+          <li>Graded vocal sessions</li>
+        </ul>
         <p class="tier-foot">Priced in your local currency in the store.</p>
       </div>
-      <div class="tier later">
-        <h3>Pro <span class="tag">Coming soon</span></h3>
-        <p class="tier-terms">Android first, iPhone and iPad later.</p>
+      <div class="tier pro">
+        <h3>Pro <span class="tag">New</span></h3>
+        <p class="tier-price">One-time purchase</p>
+        <p class="tier-terms">No subscription.</p>
+        <p class="tier-lead">Everything in the unlock, plus:</p>
         <ul class="mark-list">
-          <li>Plug-in mode: your guitar into your phone through a USB audio interface.</li>
-          <li>A practice amp for your headphones.</li>
+          <li>The practice amp: clean, crunch and lead</li>
+          <li>Plug-in mode: your guitar into your phone or tablet</li>
         </ul>
-        <p class="tier-foot">No price yet.</p>
+        <p class="trial">Try the amp free for 7 days.<small>Nothing is charged.</small></p>
+        <p class="tier-foot">The price differs by store, in your local currency.</p>
       </div>
     </div>
   </section>
@@ -602,9 +738,14 @@
         <li>Sitka has no servers, no account, no analytics and no ads.</li>
         <li>
           <strong>The only thing it talks to is Google Play</strong>: when
-          the app opens it asks Play whether you own the one-time unlock, it
-          fetches the price when you look at the unlock, and Play shows the
+          the app opens it asks Play whether you own the unlock or Pro, it
+          fetches the price when you look at them, and Play shows the
           occasional &lsquo;rate Sitka&rsquo; prompt.
+        </li>
+        <!-- launch/pro DRAFT: the trial line (owner's brief: the date stays on the device). Not yet in the app's code to check against. -->
+        <li>
+          The amp trial&rsquo;s start date is kept on your phone and nowhere
+          else.
         </li>
         <li>
           Audio is analysed as it arrives and thrown away, never recorded or
@@ -782,7 +923,8 @@
     </div>
     <p class="act-note">
       Free: tuner, all 52 tunings, metronome and songwriting.
-      One <a href="#pricing">optional unlock</a>; no subscription, no ads, no account.
+      <!-- launch/pro DRAFT: was "One optional unlock" -->
+      <a href="#pricing">One-time purchases</a>, if you want more; no subscription, no ads, no account.
     </p>
   </section>
 
