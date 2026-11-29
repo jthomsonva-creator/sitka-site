@@ -43,7 +43,7 @@
   <a class="back" href="/">&larr; Sitka</a>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 26 November 2026</p>
+  <p class="updated">Last updated 29 November 2026</p>
 
   <p class="lede">
     Sitka is a guitar tuner and songwriting app. It has no accounts, no
@@ -70,21 +70,42 @@
     Sitka needs microphone access to measure the pitch of your guitar or
     your voice. That is the only reason it asks for it.
   </p>
+  <!-- RECORD: APPROVED by the owner 2026-11-29. Was "Audio is analysed as it arrives and thrown away, never recorded or stored. Sitka does not record audio, does not save audio to a file, and does not transmit audio anywhere." RECORD in the practice amp (feature/recorder) makes that untrue. -->
   <p>
-    Audio is analysed as it arrives and thrown away, never recorded or
-    stored. Sitka does
-    not record audio, does not save audio to a file, and does not
-    transmit audio anywhere. What survives a moment of listening is a
-    pitch measurement — a number — and nothing else.
+    Audio is analysed as it arrives and thrown away. What survives a
+    moment of listening is a pitch measurement — a number — and nothing
+    else. Sitka never transmits audio anywhere.
   </p>
   <p>
-    Plug-in mode and the practice amp process audio entirely on your device.
-    Nothing is recorded or sent.
+    Plug-in mode and the practice amp process what you play on your
+    device, as you play it. It is never stored unless you record it, and
+    it is never sent.
   </p>
   <p>
     Sitka listens only while a screen that needs the microphone is open.
     There is no background listening and no foreground service. Leave that
     screen and the microphone is released.
+  </p>
+
+  <!-- RECORD: APPROVED by the owner 2026-11-29, the whole section. App: features/amp/record on feature/recorder (takeStore.ts: Documents/takes; app.json allowBackup false; backup.ts never includes takes) -->
+  <h2 id="recordings">Recordings</h2>
+  <p>
+    The practice amp can record what you play. A take is recorded only
+    when you press RECORD. Sitka never records on its own.
+  </p>
+  <p>
+    Takes are stored on your device (and in your own device backups, if
+    you use them). Nothing is uploaded: not to us, and not to anyone. If
+    you choose to save the dry guitar as well, that is a second file, kept
+    with the take in the same way.
+  </p>
+  <p>
+    A take leaves your device only when you share it: Sitka hands it to
+    your phone's share sheet, and you choose where it goes. Takes are not
+    in Sitka's backup file, so share any you want to keep. Deleting a take,
+    or uninstalling Sitka, removes it from your device. On an iPhone or
+    iPad, a take already in an iCloud or computer backup stays in that
+    backup until you delete it there.
   </p>
 
   <h2>What is stored on your phone</h2>
@@ -99,6 +120,8 @@
     <li>settings, such as reference pitch, the chords capo, metronome and Perform preferences</li>
     <li>whether you own the unlock, as Google Play or the App Store last reported it, so the app can open without a network</li>
     <li>for the rating prompt: how many days you have used the app, and when it last asked</li>
+    <!-- RECORD: APPROVED by the owner 2026-11-29 -->
+    <li>takes you record in the practice amp, if you record any (see <a href="#recordings">Recordings</a>)</li>
   </ul>
   <p>
     This lives in the app's private area, readable only by Sitka. It is
@@ -107,6 +130,12 @@
     Sitka keeps it out deliberately, so your lyrics are never copied
     somewhere you did not choose. Uninstalling
     Sitka deletes all of it.
+  </p>
+  <!-- RECORD: APPROVED by the owner 2026-11-29. iOS keeps takes in Documents, which the device backup includes (the owner, 2026-11-29); Android's allowBackup is false -->
+  <p>
+    The one exception is takes on an iPhone or iPad: they are included in
+    your own iCloud or computer backup, if you make one. On Android they
+    are not backed up.
   </p>
 
   <h2>Backing up your work</h2>
@@ -152,7 +181,7 @@
   </p>
   <p>
     Nothing else leaves your device. Your songs, lyrics, tunings, shapes,
-    vocal range and practice history are never transmitted &mdash; not to us,
+    recordings, vocal range and practice history are never transmitted &mdash; not to us,
     not to Google or Apple, not to anyone. There is no analytics, no crash
     reporting, no advertising and no account.
   </p>
