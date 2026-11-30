@@ -43,7 +43,8 @@
   <a class="back" href="/">&larr; Sitka</a>
 
   <h1>Privacy Policy</h1>
-  <p class="updated">Last updated 29 November 2026</p>
+  <!-- 30 November 2026: the Pro launch (1.48.0 on Google Play), published by the owner. -->
+  <p class="updated">Last updated 30 November 2026</p>
 
   <p class="lede">
     Sitka is a guitar tuner and songwriting app. It has no accounts, no
@@ -61,7 +62,7 @@
   </p>
   <p>
     The only thing Sitka talks to is Google Play or the App Store, about the one-time
-    unlock and the occasional rating prompt. None of it carries anything
+    unlock or Pro and the occasional rating prompt. None of it carries anything
     of yours. See <a href="#network">Network access</a> below.
   </p>
 
@@ -70,9 +71,9 @@
     Sitka needs microphone access to measure the pitch of your guitar or
     your voice. That is the only reason it asks for it.
   </p>
-  <!-- RECORD: APPROVED by the owner 2026-11-29. Was "Audio is analysed as it arrives and thrown away, never recorded or stored. Sitka does not record audio, does not save audio to a file, and does not transmit audio anywhere." RECORD in the practice amp (feature/recorder) makes that untrue. -->
+  <!-- RECORD: APPROVED by the owner 2026-11-29. Was "Audio is analyzed as it arrives and thrown away, never recorded or stored. Sitka does not record audio, does not save audio to a file, and does not transmit audio anywhere." RECORD in the practice amp (feature/recorder) makes that untrue. -->
   <p>
-    Audio is analysed as it arrives and thrown away. What survives a
+    Audio is analyzed as it arrives and thrown away. What survives a
     moment of listening is a pitch measurement — a number — and nothing
     else. Sitka never transmits audio anywhere.
   </p>
@@ -116,9 +117,12 @@
     <li>My shapes, the chord shapes you save</li>
     <li>the Explore stack, the shapes you are working with</li>
     <li>your chord practice setup</li>
-    <li>your vocal range, and your vocal practice sessions: pitch scores and the dates you practised</li>
+    <li>your vocal range, and your vocal practice sessions: pitch scores and the dates you practiced</li>
     <li>settings, such as reference pitch, the chords capo, metronome and Perform preferences</li>
-    <li>whether you own the unlock, as Google Play or the App Store last reported it, so the app can open without a network</li>
+    <!-- launch/pro DRAFT: the sketches (features/name/map/mapSketch.ts on feature/combined) and the trial date (the owner's brief; not yet in the app's code) -->
+    <li>chord map sketches, the ideas you keep from the chord map</li>
+    <li>whether you own the unlock or Pro, as Google Play or the App Store last reported it, so the app can open without a network</li>
+    <li>if you start the practice amp&rsquo;s free trial, the date it started, so Sitka knows when the 7 days are up. It is never sent anywhere: not to us, and not to the store</li>
     <li>for the rating prompt: how many days you have used the app, and when it last asked</li>
     <!-- RECORD: APPROVED by the owner 2026-11-29 -->
     <li>takes you record in the practice amp, if you record any (see <a href="#recordings">Recordings</a>)</li>
@@ -143,7 +147,7 @@
     Because nothing is uploaded, a backup is something you make on
     purpose. A backup file is made only when you tap Export: Setup
     &rarr; Back up &amp; restore writes one file holding your songs,
-    tunings, My shapes, practice history and settings, and hands it to your phone's
+    tunings, My shapes, chord map sketches, practice history and settings, and hands it to your phone's
     share sheet — mail it to yourself, or keep it wherever you keep
     things. The same screen restores from that file. It is plain readable
     text, so you can open it and see exactly what is in it.
@@ -169,8 +173,8 @@
   </p>
   <ul>
     <li>when the app opens, it asks the store whether you own the one-time
-      unlock;</li>
-    <li>it fetches the price when you look at the unlock, and the store handles
+      unlock or Pro;</li>
+    <li>it fetches the prices when you look at them, and the store handles
       the purchase if you make one;</li>
     <li>the store shows the occasional &lsquo;rate Sitka&rsquo; prompt, and
       Setup&rsquo;s &ldquo;Rate Sitka&rdquo; opens Sitka&rsquo;s page in the store.</li>
@@ -181,7 +185,7 @@
   </p>
   <p>
     Nothing else leaves your device. Your songs, lyrics, tunings, shapes,
-    recordings, vocal range and practice history are never transmitted &mdash; not to us,
+    sketches, recordings, vocal range, practice history and the trial date are never transmitted &mdash; not to us,
     not to Google or Apple, not to anyone. There is no analytics, no crash
     reporting, no advertising and no account.
   </p>
