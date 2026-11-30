@@ -64,7 +64,7 @@
   .act { grid-area: act; }
   .act-note { margin: .75rem 0 0; font-size: .85rem; color: var(--ink-faint); }
   /* the photo: the Play v2 hero scene (store/play/make-feature-graphic-v2-hero.mjs) with no type on it.
-     Phones: a 4:5 crop centred on the phone, between the words and the buttons.
+     Phones: a 4:5 crop centered on the phone, between the words and the buttons.
      Desktop: the whole 2.4:1 scene behind the hero, the words live on the wall at the left. */
   .hl { display: inline-block; }
   .payoff { margin: 0 -16px; }
@@ -298,6 +298,9 @@
   /* a tablet screenshot is landscape: the placeholder's box, 4:3 */
   .ph.wide { aspect-ratio: 4 / 3; max-width: 520px; }
   .pair.wide-pair { grid-template-columns: 1fr; }
+  .shot.wide, .pair .shot.wide { max-width: 520px; }
+  /* a pair whose screenshot is hidden for now (the amp): one column */
+  .pair.solo { grid-template-columns: 1fr; }
   @media (min-width: 860px) { .pair.wide-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; } .pair.wide-pair .ph { max-width: 520px; } }
   /* the signal chain: four plain steps, words not a picture */
   .chain {
@@ -318,7 +321,6 @@
   .tier.pro { border-color: var(--copper-mid); }
   .tier-price { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--ink); margin: 0 0 .2rem; }
   .trial { margin: .9rem 0 0; padding: .7rem .8rem; border: 1px dashed var(--copper-mid); border-radius: var(--r-control); font-size: .85rem; line-height: 1.5; color: var(--ink); }
-  .trial small { display: block; color: var(--ink-faint); font-size: .78rem; margin-top: .2rem; }
   .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 </style>
 </head>
@@ -353,7 +355,7 @@
       capture on its screen, rendered WITHOUT the graphic's type, so headline B
       and the tagline stay live text. assets/hero/hero-2400.webp is the
       script's 2400x1000 web crop (hero-1440 the same, smaller);
-      hero-phone-800.webp is 800x1000 from x 1185 of it, centred on the phone.
+      hero-phone-800.webp is 800x1000 from x 1185 of it, centered on the phone.
       Outside the type its pixels match feature-graphic-v2-hero-web.png
       exactly. Alt text: APPROVED by the owner 2026-11-25. The owner's screen-recording loop can still
       replace this later.
@@ -418,9 +420,11 @@
 <!-- /GENERATED:threeTunings -->
       </div>
     </div>
-    <!-- SCREENSHOTS 1 and 2: the Tuner ring lit and settled on G3, and the tuning sheet (Sitka 1.46.0 (51) from Play, Pixel 8; sitka-store-shots/play-v2/raw, cropped 1080x2210 from y 120 as the framed set). Alt text: APPROVED by the owner 2026-11-25. -->
+    <!-- SCREENSHOTS 1 and 2: the Tuner ring lit and settled on G3, and the tuning sheet. Alt text: APPROVED by the owner 2026-11-25.
+         1 is the 1.48 tuner (shots-1.48-final/site/01-tuner-ring-g3.webp; the AMP button is new in 1.48); the approved alt still describes it.
+         2 is Sitka 1.46.0 (51) from Play, Pixel 8 (sitka-store-shots/play-v2/raw, cropped 1080x2210 from y 120 as the framed set). -->
     <div class="duo">
-      <img class="shot" src="/assets/shots/v3-1-tuner.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s tuner in Standard: the ring full and settled around G3 at 196.0 Hz, in tune">
+      <img class="shot" src="/assets/shots/v4-1-tuner.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s tuner in Standard: the ring full and settled around G3 at 196.0 Hz, in tune">
       <img class="shot" src="/assets/shots/v3-2-tunings.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s tuning sheet, the open tunings: Open D, Open D minor, Open D6, Open E&#9837; and Open E, each with a line on why players reach for it">
     </div>
     <div class="feat-body">
@@ -441,8 +445,9 @@
 <div class="minirow six"><figure class="mini"><figcaption><span class="mini-name">D</span><span class="mini-sub">I</span></figcaption><svg class="viz chord" viewBox="0 0 140 150" width="140" height="150" role="img" aria-labelledby="v-9-t v-9-d" xmlns="http://www.w3.org/2000/svg"><title id="v-9-t">D shape, capo 2, DADGAD</title><desc id="v-9-d">Frets low string to high: 0-0-0-2-0-4. Root notes copper, other chord tones cream.</desc><circle cx="24" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="43" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="62" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="100" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><rect x="22" y="29" width="99" height="4" fill="#C8D2B4"/><line x1="24" y1="59" x2="119" y2="59" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="86" x2="119" y2="86" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="113" x2="119" y2="113" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="140" x2="119" y2="140" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="32" x2="24" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="43" y1="32" x2="43" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="62" y1="32" x2="62" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="81" y1="32" x2="81" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="100" y1="32" x2="100" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="119" y1="32" x2="119" y2="140" stroke="#657A6D" stroke-width="1.2"/><circle cx="81" cy="72.5" r="7" fill="#F2EEE4"/><circle cx="119" cy="126.5" r="7" fill="#F2EEE4"/></svg><p class="mini-shape">0-0-0-2-0-4</p><p class="mini-meta">sounds E</p></figure><figure class="mini"><figcaption><span class="mini-name">Em</span><span class="mini-sub">ii</span></figcaption><svg class="viz chord" viewBox="0 0 140 150" width="140" height="150" role="img" aria-labelledby="v-10-t v-10-d" xmlns="http://www.w3.org/2000/svg"><title id="v-10-t">Em shape, capo 2, DADGAD</title><desc id="v-10-d">Frets low string to high: 2-2-2-0-2-x. Root notes copper, other chord tones cream.</desc><circle cx="81" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><path d="M115 14l8 8m0 -8l-8 8" stroke="#B8A693" stroke-width="1.6" fill="none"/><rect x="22" y="29" width="99" height="4" fill="#C8D2B4"/><line x1="24" y1="59" x2="119" y2="59" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="86" x2="119" y2="86" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="113" x2="119" y2="113" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="140" x2="119" y2="140" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="32" x2="24" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="43" y1="32" x2="43" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="62" y1="32" x2="62" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="81" y1="32" x2="81" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="100" y1="32" x2="100" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="119" y1="32" x2="119" y2="140" stroke="#657A6D" stroke-width="1.2"/><rect x="17" y="65.5" width="52" height="14" rx="7" fill="#F2EEE4"/><circle cx="24" cy="72.5" r="7" fill="#C88B4E"/><circle cx="43" cy="72.5" r="7" fill="#F2EEE4"/><circle cx="62" cy="72.5" r="7" fill="#C88B4E"/><circle cx="100" cy="72.5" r="7" fill="#F2EEE4"/></svg><p class="mini-shape">2-2-2-0-2-x</p><p class="mini-meta">sounds F♯m</p></figure><figure class="mini"><figcaption><span class="mini-name">F♯m</span><span class="mini-sub">iii</span></figcaption><svg class="viz chord" viewBox="0 0 140 150" width="140" height="150" role="img" aria-labelledby="v-11-t v-11-d" xmlns="http://www.w3.org/2000/svg"><title id="v-11-t">F♯m shape, capo 2, DADGAD</title><desc id="v-11-d">Frets low string to high: 4-0-4-2-4-x. Root notes copper, other chord tones cream.</desc><circle cx="43" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><path d="M115 14l8 8m0 -8l-8 8" stroke="#B8A693" stroke-width="1.6" fill="none"/><rect x="22" y="29" width="99" height="4" fill="#C8D2B4"/><line x1="24" y1="59" x2="119" y2="59" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="86" x2="119" y2="86" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="113" x2="119" y2="113" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="140" x2="119" y2="140" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="32" x2="24" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="43" y1="32" x2="43" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="62" y1="32" x2="62" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="81" y1="32" x2="81" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="100" y1="32" x2="100" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="119" y1="32" x2="119" y2="140" stroke="#657A6D" stroke-width="1.2"/><circle cx="24" cy="126.5" r="7" fill="#C88B4E"/><circle cx="62" cy="126.5" r="7" fill="#C88B4E"/><circle cx="81" cy="72.5" r="7" fill="#F2EEE4"/><circle cx="100" cy="126.5" r="7" fill="#F2EEE4"/></svg><p class="mini-shape">4-0-4-2-4-x</p><p class="mini-meta">sounds G♯m</p></figure><figure class="mini"><figcaption><span class="mini-name">G</span><span class="mini-sub">IV</span></figcaption><svg class="viz chord" viewBox="0 0 140 150" width="140" height="150" role="img" aria-labelledby="v-12-t v-12-d" xmlns="http://www.w3.org/2000/svg"><title id="v-12-t">G shape, capo 2, DADGAD</title><desc id="v-12-d">Frets low string to high: 0-2-0-0-2-0. Root notes copper, other chord tones cream.</desc><circle cx="24" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="62" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="81" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="119" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><rect x="22" y="29" width="99" height="4" fill="#C8D2B4"/><line x1="24" y1="59" x2="119" y2="59" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="86" x2="119" y2="86" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="113" x2="119" y2="113" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="140" x2="119" y2="140" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="32" x2="24" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="43" y1="32" x2="43" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="62" y1="32" x2="62" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="81" y1="32" x2="81" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="100" y1="32" x2="100" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="119" y1="32" x2="119" y2="140" stroke="#657A6D" stroke-width="1.2"/><circle cx="43" cy="72.5" r="7" fill="#F2EEE4"/><circle cx="100" cy="72.5" r="7" fill="#F2EEE4"/></svg><p class="mini-shape">0-2-0-0-2-0</p><p class="mini-meta">sounds A</p></figure><figure class="mini"><figcaption><span class="mini-name">A</span><span class="mini-sub">V</span></figcaption><svg class="viz chord" viewBox="0 0 140 150" width="140" height="150" role="img" aria-labelledby="v-13-t v-13-d" xmlns="http://www.w3.org/2000/svg"><title id="v-13-t">A shape, capo 2, DADGAD</title><desc id="v-13-d">Frets low string to high: x-0-2-2-4-x. Root notes copper, other chord tones cream.</desc><path d="M20 14l8 8m0 -8l-8 8" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="43" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><path d="M115 14l8 8m0 -8l-8 8" stroke="#B8A693" stroke-width="1.6" fill="none"/><rect x="22" y="29" width="99" height="4" fill="#C8D2B4"/><line x1="24" y1="59" x2="119" y2="59" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="86" x2="119" y2="86" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="113" x2="119" y2="113" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="140" x2="119" y2="140" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="32" x2="24" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="43" y1="32" x2="43" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="62" y1="32" x2="62" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="81" y1="32" x2="81" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="100" y1="32" x2="100" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="119" y1="32" x2="119" y2="140" stroke="#657A6D" stroke-width="1.2"/><circle cx="62" cy="72.5" r="7" fill="#F2EEE4"/><circle cx="81" cy="72.5" r="7" fill="#C88B4E"/><circle cx="100" cy="126.5" r="7" fill="#F2EEE4"/></svg><p class="mini-shape">x-0-2-2-4-x</p><p class="mini-meta">sounds B</p></figure><figure class="mini"><figcaption><span class="mini-name">Bm</span><span class="mini-sub">vi</span></figcaption><svg class="viz chord" viewBox="0 0 140 150" width="140" height="150" role="img" aria-labelledby="v-14-t v-14-d" xmlns="http://www.w3.org/2000/svg"><title id="v-14-t">Bm shape, capo 2, DADGAD</title><desc id="v-14-d">Frets low string to high: x-2-4-4-2-0. Root notes copper, other chord tones cream.</desc><path d="M20 14l8 8m0 -8l-8 8" stroke="#B8A693" stroke-width="1.6" fill="none"/><circle cx="119" cy="18" r="4.2" stroke="#B8A693" stroke-width="1.6" fill="none"/><rect x="22" y="29" width="99" height="4" fill="#C8D2B4"/><line x1="24" y1="59" x2="119" y2="59" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="86" x2="119" y2="86" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="113" x2="119" y2="113" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="140" x2="119" y2="140" stroke="#8A5A32" stroke-width="1.2"/><line x1="24" y1="32" x2="24" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="43" y1="32" x2="43" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="62" y1="32" x2="62" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="81" y1="32" x2="81" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="100" y1="32" x2="100" y2="140" stroke="#657A6D" stroke-width="1.2"/><line x1="119" y1="32" x2="119" y2="140" stroke="#657A6D" stroke-width="1.2"/><rect x="36" y="65.5" width="71" height="14" rx="7" fill="#F2EEE4"/><circle cx="43" cy="72.5" r="7" fill="#C88B4E"/><circle cx="62" cy="126.5" r="7" fill="#F2EEE4"/><circle cx="81" cy="126.5" r="7" fill="#C88B4E"/><circle cx="100" cy="72.5" r="7" fill="#C88B4E"/></svg><p class="mini-shape">x-2-4-4-2-0</p><p class="mini-meta">sounds C♯m</p></figure></div>
 <!-- /GENERATED:chordSet -->
       </div>
-      <!-- SCREENSHOT 3: the chord browser at capo 2 (Sitka 1.46.0 (51) from Play, Pixel 8; sitka-store-shots/play-v2/raw, cropped 1080x2210 from y 120 as the framed set) -->
-      <img class="shot" src="/assets/shots/v3-3-chords.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka’s chord browser at capo 2 in Standard tuning: chord diagrams with the root notes in copper, each named for the sound and hinted with the shape it uses, such as C as a B♭ shape">
+      <!-- SCREENSHOT 3: the chord browser in DADGAD, the 1.48 CHORDS tabs header (shots-1.48-final/site/04-chords-browse-dadgad.webp).
+           DRAFT alt text, for the owner's approval (2026-11-30): the screen changed, so the 1.46 alt ("at capo 2 in Standard ... C as a B♭ shape") no longer fits. -->
+      <img class="shot" src="/assets/shots/v4-3-chords.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s chord browser in DADGAD, the triads: chord diagrams from Dm, D and E&#9837; to Cm and C, each with its shape, open or barre, and the root notes in copper">
     </div>
     <div class="feat-body">
       <p>Every chord in a key, worked out for your tuning and capo, the easiest shape first.</p>
@@ -456,7 +461,7 @@
     still dev only there): the KEY view, SKETCHES (save, list, backup).
     Free in Standard, every tuning with the unlock (the owner's brief).
     No generated figure yet: tools/build-visuals.mjs has no map renderer, so
-    a screenshot placeholder holds the place.
+    the 1.48 screenshot (v4-chord-map.webp) stands alone.
   -->
   <section class="feat" id="chord-map">
     <p class="eyebrow">Chord map <span class="tag">New</span></p>
@@ -468,13 +473,9 @@
         <p>Found something you like? Keep it as a sketch and come back to it later.</p>
         <p class="tier-foot map-foot">Free in Standard tuning. Every tuning with the unlock.</p>
       </div>
-      <!-- PLACEHOLDER: the owner supplies this after the builds. Replace the whole div with an <img class="shot"> like the ones above. -->
-      <div class="ph" role="img" aria-label="Placeholder: chord map screenshot, to come">
-        <span class="ph-tag">Screenshot to come</span>
-        <span class="ph-title">The chord map</span>
-        <span class="ph-what">One chord lit across the whole neck, in an open tuning. Second choice: the key view.</span>
-        <span class="ph-file">assets/shots/v4-chord-map.webp · 600&times;1228</span>
-      </div>
+      <!-- SCREENSHOT: the chord map, one chord lit in DADGAD (shots-1.48-final/site/v4-chord-map.webp). DRAFT alt text, for the owner's approval (2026-11-30). -->
+      <img class="shot" src="/assets/shots/v4-chord-map.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s chord map in DADGAD: a G chord lit on the neck from the open strings to fret 5, every G, B and D marked, with its numbered shapes">
+
     </div>
   </section>
 
@@ -485,11 +486,13 @@
       <div class="panel">
 <!-- GENERATED:scale -->
 <!-- generated by tools/build-visuals.mjs from the app at origin/release/46 7baea8c: scaleNeck(DADGAD, capo 0, D, 'blues'), scalePositions()[0], ROLE_FILL. Do not edit by hand; re-run the script. -->
-<svg class="viz neck neck-h fit" viewBox="0 0 242 200" width="242" height="200" role="img" aria-labelledby="v-15-t v-15-d" xmlns="http://www.w3.org/2000/svg"><title id="v-15-t">D blues, position 1, in DADGAD</title><desc id="v-15-d">13 notes in frets 0 to 3, each labelled with its scale degree.</desc><circle cx="159" cy="89" r="4" fill="#4A3120"/><line x1="44" y1="164" x2="44" y2="14" stroke="#C8D2B4" stroke-width="5"/><line x1="90" y1="164" x2="90" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="136" y1="164" x2="136" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="182" y1="164" x2="182" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="228" y1="164" x2="228" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="18" y1="164" x2="228" y2="164" stroke="#657A6D" stroke-width="1.9"/><line x1="18" y1="134" x2="228" y2="134" stroke="#657A6D" stroke-width="1.7"/><line x1="18" y1="104" x2="228" y2="104" stroke="#657A6D" stroke-width="1.5"/><line x1="18" y1="74" x2="228" y2="74" stroke="#657A6D" stroke-width="1.4"/><line x1="18" y1="44" x2="228" y2="44" stroke="#657A6D" stroke-width="1.2"/><line x1="18" y1="14" x2="228" y2="14" stroke="#657A6D" stroke-width="1"/><text x="67" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><text x="113" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">2</text><text x="159" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">3</text><text x="205" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">4</text><circle cx="28" cy="164" r="11" fill="#C88B4E"/><text x="28" y="168.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><circle cx="159" cy="164" r="11" fill="#F2EEE4"/><text x="159" y="167.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭3</text><circle cx="28" cy="134" r="11" fill="#F2EEE4"/><text x="28" y="138.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">5</text><circle cx="159" cy="134" r="11" fill="#879689"/><text x="159" y="137.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭7</text><circle cx="28" cy="104" r="11" fill="#C88B4E"/><text x="28" y="108.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><circle cx="159" cy="104" r="11" fill="#F2EEE4"/><text x="159" y="107.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭3</text><circle cx="28" cy="74" r="11" fill="#879689"/><text x="28" y="78.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">4</text><circle cx="67" cy="74" r="11" fill="#8295A8"/><text x="67" y="77.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭5</text><circle cx="113" cy="74" r="11" fill="#F2EEE4"/><text x="113" y="78.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">5</text><circle cx="28" cy="44" r="11" fill="#F2EEE4"/><text x="28" y="48.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">5</text><circle cx="159" cy="44" r="11" fill="#879689"/><text x="159" y="47.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭7</text><circle cx="28" cy="14" r="11" fill="#C88B4E"/><text x="28" y="18.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><circle cx="159" cy="14" r="11" fill="#F2EEE4"/><text x="159" y="17.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭3</text></svg><p class="viz-cap">D blues, position 1, in DADGAD, frets 0&ndash;3.</p><ul class="legend"><li><span class="swatch" style="background:#C88B4E"></span>root</li><li><span class="swatch" style="background:#F2EEE4"></span>chord tone</li><li><span class="swatch" style="background:#879689"></span>passing</li><li><span class="swatch" style="background:#8295A8"></span>blue note</li></ul>
+<svg class="viz neck neck-h fit" viewBox="0 0 242 200" width="242" height="200" role="img" aria-labelledby="v-15-t v-15-d" xmlns="http://www.w3.org/2000/svg"><title id="v-15-t">D blues, position 1, in DADGAD</title><desc id="v-15-d">13 notes in frets 0 to 3, each labeled with its scale degree.</desc><circle cx="159" cy="89" r="4" fill="#4A3120"/><line x1="44" y1="164" x2="44" y2="14" stroke="#C8D2B4" stroke-width="5"/><line x1="90" y1="164" x2="90" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="136" y1="164" x2="136" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="182" y1="164" x2="182" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="228" y1="164" x2="228" y2="14" stroke="#8A5A32" stroke-width="1.3"/><line x1="18" y1="164" x2="228" y2="164" stroke="#657A6D" stroke-width="1.9"/><line x1="18" y1="134" x2="228" y2="134" stroke="#657A6D" stroke-width="1.7"/><line x1="18" y1="104" x2="228" y2="104" stroke="#657A6D" stroke-width="1.5"/><line x1="18" y1="74" x2="228" y2="74" stroke="#657A6D" stroke-width="1.4"/><line x1="18" y1="44" x2="228" y2="44" stroke="#657A6D" stroke-width="1.2"/><line x1="18" y1="14" x2="228" y2="14" stroke="#657A6D" stroke-width="1"/><text x="67" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><text x="113" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">2</text><text x="159" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">3</text><text x="205" y="194" fill="#A68E74" font-size="11" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">4</text><circle cx="28" cy="164" r="11" fill="#C88B4E"/><text x="28" y="168.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><circle cx="159" cy="164" r="11" fill="#F2EEE4"/><text x="159" y="167.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭3</text><circle cx="28" cy="134" r="11" fill="#F2EEE4"/><text x="28" y="138.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">5</text><circle cx="159" cy="134" r="11" fill="#879689"/><text x="159" y="137.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭7</text><circle cx="28" cy="104" r="11" fill="#C88B4E"/><text x="28" y="108.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><circle cx="159" cy="104" r="11" fill="#F2EEE4"/><text x="159" y="107.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭3</text><circle cx="28" cy="74" r="11" fill="#879689"/><text x="28" y="78.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">4</text><circle cx="67" cy="74" r="11" fill="#8295A8"/><text x="67" y="77.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭5</text><circle cx="113" cy="74" r="11" fill="#F2EEE4"/><text x="113" y="78.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">5</text><circle cx="28" cy="44" r="11" fill="#F2EEE4"/><text x="28" y="48.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">5</text><circle cx="159" cy="44" r="11" fill="#879689"/><text x="159" y="47.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭7</text><circle cx="28" cy="14" r="11" fill="#C88B4E"/><text x="28" y="18.3" fill="#0E0A05" font-size="12" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">1</text><circle cx="159" cy="14" r="11" fill="#F2EEE4"/><text x="159" y="17.6" fill="#0E0A05" font-size="10" font-weight="500" text-anchor="middle" font-family="Poppins, ui-sans-serif, system-ui, sans-serif">♭3</text></svg><p class="viz-cap">D blues, position 1, in DADGAD, frets 0&ndash;3.</p><ul class="legend"><li><span class="swatch" style="background:#C88B4E"></span>root</li><li><span class="swatch" style="background:#F2EEE4"></span>chord tone</li><li><span class="swatch" style="background:#879689"></span>passing</li><li><span class="swatch" style="background:#8295A8"></span>blue note</li></ul>
 <!-- /GENERATED:scale -->
       </div>
-      <!-- SCREENSHOT 4 (Sitka 1.46.0 (51) from Play, Pixel 8; sitka-store-shots/play-v2/raw, cropped 1080x2210 from y 120 as the framed set). Alt text: APPROVED by the owner 2026-11-25. -->
-      <img class="shot" src="/assets/shots/v3-4-scales.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s scale view in Standard at capo 2, C major, position 1 of 6: the notes on the neck, the roots in cream">
+      <!-- SCREENSHOT 4: the 1.48 scales neck (shots-1.48-final/site/03-scales-c-major-position1-dadgad.webp).
+           DRAFT alt text, for the owner's approval (2026-11-30): the approved 1.46 alt was "Sitka's scale view in Standard at capo 2, C major,
+           position 1 of 6: the notes on the neck, the roots in cream"; the new shot is DADGAD with no capo and the roots in copper. -->
+      <img class="shot" src="/assets/shots/v4-4-scales.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s scale view in DADGAD, C major, position 1 of 6, frets open to 3: the notes on the neck below the headstock, the roots in copper">
     </div>
     <div class="feat-body">
       <p>Scales on the neck in any tuning, in positions Sitka works out for that tuning.</p>
@@ -525,7 +528,7 @@
 <!-- /GENERATED:phrase -->
       </div>
       <!-- SCREENSHOT 6: Phrases, Study (Sitka 1.46.0 (51) from Play, Pixel 8; sitka-store-shots/play-v2/raw, cropped 1080x2210 from y 120 as the framed set) -->
-      <img class="shot" src="/assets/shots/v3-6-phrases.webp" width="600" height="1228" loading="lazy" decoding="async" alt="A lick in Sitka’s Study view: the note B♭ explained as the flat seventh over C, a blue note, with each note on the neck labelled by its degree">
+      <img class="shot" src="/assets/shots/v3-6-phrases.webp" width="600" height="1228" loading="lazy" decoding="async" alt="A lick in Sitka’s Study view: the note B♭ explained as the flat seventh over C, a blue note, with each note on the neck labeled by its degree">
     </div>
     <div class="feat-body">
       <p>Short licks written for Sitka, placed on your neck in any key and tuning. Sitka follows each note as you play.</p>
@@ -579,8 +582,8 @@
 <div class="lyric" lang="en"><p class="lyric-line"><span class="seg"><span class="ch" aria-hidden="true">&nbsp;</span><span class="ly">ZZ&nbsp;</span></span><span class="seg"><span class="ch" aria-hidden="false">G</span><span class="ly">demo&nbsp;line,&nbsp;</span></span><span class="seg"><span class="ch" aria-hidden="false">Em</span><span class="ly">with&nbsp;the&nbsp;</span></span><span class="seg"><span class="ch" aria-hidden="false">C</span><span class="ly">chords&nbsp;above&nbsp;the&nbsp;</span></span><span class="seg"><span class="ch" aria-hidden="false">D</span><span class="ly">words</span></span></p><span class="syl" title="syllables">11</span></div><p class="viz-cap">A test line, not a lyric. The number is the syllable count Sitka puts beside every line.</p>
 <!-- /GENERATED:writer -->
       </div>
-      <!-- SCREENSHOT 7: Writer (Sitka 1.46.0 (51) from Play, Pixel 8; sitka-store-shots/play-v2/raw, cropped 1080x2210 from y 120 as the framed set) -->
-      <img class="shot" src="/assets/shots/v3-7-writer.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka’s song editor: two lines of lyrics with chords placed above the words, G and C, then D and G">
+      <!-- SCREENSHOT 7: the 1.48 Writer (shots-1.48-final/site/05-writer-lanterns-on-the-narrows.webp). DRAFT alt text, for the owner's approval (2026-11-30): the 1.46 alt described two lines in G. -->
+      <img class="shot" src="/assets/shots/v4-7-writer.webp" width="600" height="1228" loading="lazy" decoding="async" alt="Sitka&rsquo;s song editor, a song in D major in DADGAD: four lines of lyrics with chords placed above the words, D, G, Bm and A, and a syllable count on every line">
     </div>
     <div class="feat-body">
       <p>Lyrics with chords above the words, a rhyme dictionary and a syllable count on every line.</p>
@@ -590,7 +593,8 @@
 
   <!--
     launch/pro — THE PRACTICE AMP AND PLUG-IN MODE. DRAFT, every word, for
-    the owner's approval (2026-11-28). App: src/audio/amp and features/amp on
+    the owner's approval (2026-11-28), except the RECORD line (APPROVED
+    2026-11-30) and the trial line (the owner's words, 2026-11-30). App: src/audio/amp and features/amp on
     feature/combined; the three voices are ampModel's clean, crunch and lead.
     The app's own Pro line calls the amp "Experimental" (proWords.ts,
     PRO_INCLUDED): the page does not (the owner, 2026-11-28: no "Experimental" for now). The Lightning
@@ -599,7 +603,10 @@
   <section class="feat" id="amp">
     <p class="eyebrow">Practice amp &amp; plug-in mode <span class="tag">Pro</span></p>
     <h2>Want to play loud at midnight without waking anyone?</h2>
-    <div class="pair">
+    <!-- AMP SHOTS HIDDEN (2026-11-30): there is no audio interface to capture the amp and RECORD screens with yet.
+         The two image slots (v4-amp, v4-record) are commented out below and both pairs are "solo" (one column) meanwhile.
+         They come back when the amp shots exist: drop "solo" from both pairs and put an <img class="shot"> where each slot is. -->
+    <div class="pair solo">
       <div class="panel">
         <p class="sub-h">Plug in</p>
         <ol class="chain" aria-label="How to plug in">
@@ -615,29 +622,32 @@
           <div class="voice"><b>Lead</b></div>
         </div>
       </div>
-      <!-- PLACEHOLDER: the owner supplies this after the builds. Replace the whole div with an <img class="shot">. -->
+      <!-- HIDDEN until the amp shots exist (see AMP SHOTS HIDDEN above): the practice amp slot.
       <div class="ph" role="img" aria-label="Placeholder: practice amp screenshot, to come">
         <span class="ph-tag">Screenshot to come</span>
         <span class="ph-title">The practice amp</span>
         <span class="ph-what">The amp screen with a voice chosen and the input level showing a guitar plugged in.</span>
         <span class="ph-file">assets/shots/v4-amp.webp · 600&times;1228</span>
       </div>
+      -->
     </div>
-    <div class="pair">
+    <div class="pair solo">
     <div class="feat-body">
       <p><strong>Plug your guitar into your phone and hear it through your headphones</strong>, with three amp voices: clean, crunch and lead.</p>
       <p>Plugged in, Sitka reads quicker runs and legato on every string.</p>
-      <!-- launch/pro DRAFT (2026-11-29): the recorder. App: features/amp/record on feature/recorder (RECORD, takes, SHARE; Pro or the trial, entitlement.ts ampRecord) -->
+      <!-- APPROVED by the owner 2026-11-30: the RECORD line. App: features/amp/record on feature/recorder (RECORD, takes, SHARE; Pro or the trial, entitlement.ts ampRecord) -->
       <p><strong>Press RECORD to keep what you play through the amp</strong>, then share the take.</p>
-      <p>Try the amp free for 7 days. Nothing is charged.</p>
+      <!-- The trial line, the owner's words (2026-11-30): the trial is of the amp and recording, not of Pro -->
+      <p>Try the practice amp and recording free for 7 days: nothing to cancel, it simply ends.</p>
     </div>
-    <!-- PLACEHOLDER: the owner supplies this after the builds. Replace the whole div with an <img class="shot">. -->
+    <!-- HIDDEN until the amp shots exist (see AMP SHOTS HIDDEN above): the recorder slot.
     <div class="ph" role="img" aria-label="Placeholder: recorder screenshot, to come">
       <span class="ph-tag">Screenshot to come</span>
       <span class="ph-title">Recording a take</span>
       <span class="ph-what">The amp recording, the time running, with a take or two in the list below.</span>
       <span class="ph-file">assets/shots/v4-record.webp · 600&times;1228</span>
     </div>
+    -->
     </div>
   </section>
 
@@ -655,13 +665,8 @@
         <p><strong>Sitka runs on iPad and Android tablets.</strong> The neck, the chord diagrams and your lyrics, on the bigger screen.</p>
         <p>Prop it on a music stand and play.</p>
       </div>
-      <!-- PLACEHOLDER: the owner supplies this after the builds (landscape). Replace the whole div with an <img class="shot"> sized to the image. -->
-      <div class="ph wide" role="img" aria-label="Placeholder: tablet screenshot, to come">
-        <span class="ph-tag">Screenshot to come</span>
-        <span class="ph-title">Sitka on a tablet</span>
-        <span class="ph-what">A tablet in landscape: the chords or the chord map using the full width.</span>
-        <span class="ph-file">assets/shots/v4-tablet.webp · landscape, e.g. 1600&times;1200</span>
-      </div>
+      <!-- SCREENSHOT: a tablet in landscape, the chord map (shots-1.48-final/site/v4-tablet.webp, 1600x1200). DRAFT alt text, for the owner's approval (2026-11-30). -->
+      <img class="shot wide" src="/assets/shots/v4-tablet.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Sitka on a tablet in landscape: the chord map in Standard across the full width, a G chord lit on the neck, with the chord picker and G&rsquo;s notes and first shape below">
     </div>
   </section>
 
@@ -699,12 +704,14 @@
     launch/pro — PRICING. The Free and One-time unlock lines approved
     2026-11-24 are KEPT word for word (the Play listing's two pricing lines,
     store/play/listing-v2.md); the owner (2026-11-28) asked to add the new
-    items to them rather than replace them. Each added line is marked DRAFT.
+    items to them rather than replace them. The added lines were APPROVED by
+    the owner 2026-11-30 (the heading is still DRAFT).
     The first shape, the four scales, finger drills and the voice trainer
     were already in the approved Free line.
-    No prices on the page: the store localises them, and Pro differs by
-    store (Play US$31.99, App Store US$34.99), so Pro says "one-time purchase".
-    The trial is the owner's: 7 days of the amp, nothing charged.
+    No prices on the page, not even in these comments: the store localizes
+    them, and Pro's differs by store, so Pro says "one-time purchase".
+    The trial is the owner's (2026-11-30): 7 days of the practice amp and
+    recording, not a Pro trial; nothing to cancel, it simply ends.
   -->
   <section class="sect" id="pricing">
     <p class="eyebrow">What it costs</p>
@@ -715,7 +722,7 @@
         <h3>Free</h3>
         <p class="tier-terms">No account, no ads.</p>
         <p class="tier-line">The tuner and all 52 tunings, chord browsing with the best shape for your tuning and its theory, major, minor and pentatonic scales on the neck, finger drills, the metronome, songwriting with a rhyme dictionary, and the voice trainer, plus a taste of the play-along, scale practice, the note finder and Phrases.</p>
-        <!-- DRAFT: added for Pro launch -->
+        <!-- APPROVED by the owner 2026-11-30: added for Pro launch -->
         <p class="tier-line">New: the chord map, in Standard tuning.</p>
       </div>
       <div class="tier">
@@ -723,7 +730,7 @@
         <p class="tier-terms">No subscription.</p>
         <p class="tier-lead">Everything in Free, plus:</p>
         <p class="tier-line">Custom tunings and capture, every shape for every chord, the full play-along, scale practice and note finder, the blues scale, modes and harmonic minor, Across the neck, every phrase plus chains and the lick generator, Finger focus and graded voice sessions.</p>
-        <!-- DRAFT: added for Pro launch -->
+        <!-- APPROVED by the owner 2026-11-30: added for Pro launch -->
         <p class="tier-line">New: the chord map in every tuning.</p>
         <p class="tier-foot">Priced in your local currency in the store.</p>
       </div>
@@ -735,11 +742,12 @@
         <ul class="mark-list">
           <li>The practice amp: clean, crunch and lead</li>
           <li>Plug-in mode: your guitar into your phone or tablet</li>
-          <!-- launch/pro DRAFT (2026-11-29): the recorder -->
+          <!-- APPROVED by the owner 2026-11-30: the recorder -->
           <li>Record what you play through the amp, and share the take</li>
         </ul>
-        <p class="trial">Try the amp free for 7 days.<small>Nothing is charged.</small></p>
-        <!-- DRAFT: the owner's line, word for word (2026-11-28) -->
+        <!-- The trial line, the owner's words (2026-11-30) -->
+        <p class="trial">Try the practice amp and recording free for 7 days: nothing to cancel, it simply ends.</p>
+        <!-- APPROVED by the owner 2026-11-30: the owner's line, word for word -->
         <p class="tier-line">Already own the unlock? Upgrade to Pro for the difference.</p>
         <p class="tier-foot">The price differs by store, in your local currency.</p>
       </div>
@@ -769,9 +777,9 @@
           The amp trial&rsquo;s start date is kept on your phone and nowhere
           else.
         </li>
-        <!-- RECORD: APPROVED by the owner 2026-11-29, published on main. Was "Audio is analysed as it arrives and thrown away, never recorded or stored." -->
+        <!-- RECORD: APPROVED by the owner 2026-11-29, published on main. Was "Audio is analyzed as it arrives and thrown away, never recorded or stored." -->
         <li>
-          Audio is analysed as it arrives and thrown away. Nothing is
+          Audio is analyzed as it arrives and thrown away. Nothing is
           recorded unless you press RECORD in the practice amp, and your
           takes stay on your device.
         </li>

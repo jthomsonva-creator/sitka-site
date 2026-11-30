@@ -73,10 +73,14 @@ headline and tagline stay live text: `assets/hero/hero-2400.webp` (and
 800x1000 crop of it centred on the phone, served below 860px. Never use the
 store's `feature-graphic-v2-hero-web.png` itself: its tagline is baked in.
 
-The eight phone shots, `assets/shots/v3-<n>-<name>.webp` (600x1228), are the
-Play v2 raw captures (Sitka 1.46.0 (51) from Play, Pixel 8), cropped 1080x2210
-from y 120 like the framed store set, and framed by the page's own `.shot`
-style, one or two per feature. The vc27 screens in `assets/screen-*.webp` are
+The phone shots (600x1228) are framed by the page's own `.shot` style, one or
+two per feature. `assets/shots/v3-<n>-<name>.webp` are the Play v2 raw captures
+(Sitka 1.46.0 (51) from Play, Pixel 8), cropped 1080x2210 from y 120 like the
+framed store set. `assets/shots/v4-*.webp` are the 1.48 captures
+(`Sitka/shots-1.48-final/site/`): the tuner, chords, scales and writer replace
+the v3 shots whose screens changed in 1.48, and the chord map and the tablet
+(`v4-tablet.webp`, 1600x1200, `.shot.wide`) are new. The amp and RECORD slots
+are commented out in `index.html` until those shots exist. The vc27 screens in `assets/screen-*.webp` are
 no longer on the page. `assets/og.png` (1200x630) is the link preview. Give
 every `<img>` its real `width` and `height` so the page does not shift as
 images load.
