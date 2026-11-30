@@ -8,7 +8,7 @@ dependencies — edit a file, commit, and it is live in a minute or two.
 
 The illustrations are the one exception, and they are generated *before*
 commit, not at deploy: `tools/build-visuals.mjs` imports the Sitka app's
-own modules — by default `origin/release/46` (what 1.46 ships) of the main repo
+own modules — by default `origin/release/48` (what 1.48 ships) of the main repo
 (`../guitar-tuner`), read with `git archive` so no branch or working tree
 is touched — and rewrites the blocks in
 `index.html` between `<!-- GENERATED:name -->` markers. Nothing in a
@@ -72,6 +72,11 @@ headline and tagline stay live text: `assets/hero/hero-2400.webp` (and
 `hero-1440`) is the script's 2400x1000 web crop, `hero-phone-800.webp` an
 800x1000 crop of it centred on the phone, served below 860px. Never use the
 store's `feature-graphic-v2-hero-web.png` itself: its tagline is baked in.
+Since 2026-11-30 the screen in the scene is the 1.48 tuner
+(`Sitka/shots-1.48-final/raw/01-tuner-ring-g3.png`, with the AMP button): the
+same script, run from a copy of `store/play-v2` with that capture as
+`phone-v2/raw/01.png` and the web crop's type turned off. Outside the screen
+the scene is unchanged.
 
 The phone shots (600x1228) are framed by the page's own `.shot` style, one or
 two per feature. `assets/shots/v3-<n>-<name>.webp` are the Play v2 raw captures
