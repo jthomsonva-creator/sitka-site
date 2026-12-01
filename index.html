@@ -63,8 +63,8 @@
   .payoff { grid-area: payoff; margin: 0; }
   .act { grid-area: act; }
   .act-note { margin: .75rem 0 0; font-size: .85rem; color: var(--ink-faint); }
-  /* the photo: the Play v2 hero scene (store/play/make-feature-graphic-v2-hero.mjs) with no type on it.
-     Phones: a 4:5 crop centered on the phone, between the words and the buttons.
+  /* the photo: the guitarist with the audio interface and the tuner on a phone (2026-11-30), with no type on it.
+     Phones: a 4:5 crop on the phone and the headstock, between the words and the buttons.
      Desktop: the whole 2.4:1 scene behind the hero, the words live on the wall at the left. */
   .hl { display: inline-block; }
   .payoff { margin: 0 -16px; }
@@ -88,7 +88,10 @@
     .payoff::after {
       content: ""; position: absolute; inset: 0;
       background:
-        linear-gradient(90deg, rgba(14,10,5,.82) 0%, rgba(14,10,5,.6) 32%, rgba(14,10,5,0) 52%),
+        /* the guitarist hero (2026-11-30): the guitar body starts at ~41% of the width, under the headline's line ends,
+           so the dark reaches further right than the old hero's (.82/.6/0 at 0/32/52%). Measured, text vs the brightest
+           1% of pixels under each line: the headline 4.3:1 at 860px, 5-9:1 from 1024px up (large text needs 3:1). */
+        linear-gradient(90deg, rgba(14,10,5,.9) 0%, rgba(14,10,5,.82) 40%, rgba(14,10,5,.55) 56%, rgba(14,10,5,0) 70%),
         linear-gradient(0deg, var(--ground) 0%, rgba(14,10,5,0) 14%);
     }
   }
@@ -350,24 +353,22 @@
     <p class="tagline">Every tuning. Every shape. Every song.</p>
 
     <!--
-      PAYOFF: the Play v2 hero scene (store/play/make-feature-graphic-v2-hero.mjs on
-      store/play-v2, 2026-11-25): the photographic base with the real lit-ring
-      capture on its screen, rendered WITHOUT the graphic's type, so headline B
-      and the tagline stay live text. Re-rendered 2026-11-30 with the 1.48
-      tuner capture (shots-1.48-final/raw/01-tuner-ring-g3.png, with the AMP
-      button) as the screen; outside the screen the scene is unchanged. assets/hero/hero-2400.webp is the
-      script's 2400x1000 web crop (hero-1440 the same, smaller);
-      hero-phone-800.webp is 800x1000 from x 1185 of it, centered on the phone.
-      Outside the type its pixels match feature-graphic-v2-hero-web.png
-      exactly. Alt text: APPROVED by the owner 2026-11-25. The owner's screen-recording loop can still
-      replace this later.
+      PAYOFF (2026-11-30): a generated photo of a guitarist playing a hollowbody
+      electric through an audio interface, with the real 1.48 tuner screen
+      composited onto the phone on the table: the owner's three crops from
+      Downloads (hero-2400x1000.jpg, hero-1440x600.jpg, hero-800x1000.jpg),
+      converted to WebP at the old names and sizes. No type on the image, so
+      the headline and tagline stay live text over its dark left side.
+      hero-phone-800.webp is the owner's 800x1000 crop on the phone and the
+      headstock, served below 860px. Alt text: the owner's words, 2026-11-30.
+      Was the Play v2 hero scene (store/play/make-feature-graphic-v2-hero.mjs).
     -->
     <figure class="payoff">
       <picture>
         <source media="(max-width: 859px)" srcset="/assets/hero/hero-phone-800.webp" width="800" height="1000">
         <img src="/assets/hero/hero-1440.webp" srcset="/assets/hero/hero-1440.webp 1440w, /assets/hero/hero-2400.webp 2400w" sizes="100vw"
              width="2400" height="1000" fetchpriority="high" decoding="async"
-             alt="A phone on a stand on a wooden table, Sitka&rsquo;s tuner on its screen reading G3 in tune, an acoustic guitar and an oil lamp behind it">
+             alt="A guitarist plays a hollowbody electric plugged into an audio interface, with Sitka&rsquo;s tuner on a phone beside him.">
       </picture>
     </figure>
 

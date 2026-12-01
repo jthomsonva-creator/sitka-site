@@ -66,17 +66,16 @@ figures read their colours from the app at build time. Run
 
 ## Images
 
-The hero is the Play v2 hero scene (`store/play/make-feature-graphic-v2-hero.mjs`
-on `store/play-v2` in the app repo) rendered **without** its type, so the
-headline and tagline stay live text: `assets/hero/hero-2400.webp` (and
-`hero-1440`) is the script's 2400x1000 web crop, `hero-phone-800.webp` an
-800x1000 crop of it centred on the phone, served below 860px. Never use the
-store's `feature-graphic-v2-hero-web.png` itself: its tagline is baked in.
-Since 2026-11-30 the screen in the scene is the 1.48 tuner
-(`Sitka/shots-1.48-final/raw/01-tuner-ring-g3.png`, with the AMP button): the
-same script, run from a copy of `store/play-v2` with that capture as
-`phone-v2/raw/01.png` and the web crop's type turned off. Outside the screen
-the scene is unchanged.
+The hero (since 2026-11-30) is a generated photo of a guitarist playing a
+hollowbody electric through an audio interface, with the real 1.48 tuner
+screen composited onto the phone on the table. It carries no type, so the
+headline and tagline stay live text over its dark left side.
+`assets/hero/hero-2400.webp` and `hero-1440.webp` are the 2400x1000 and
+1440x600 crops, and `hero-phone-800.webp` the 800x1000 crop on the phone and
+headstock, served below 860px: WebP (quality 82) from the owner's JPEGs of
+the same sizes. The earlier hero, the Play v2 scene
+(`store/play/make-feature-graphic-v2-hero.mjs` on `store/play-v2` in the app
+repo), is in git history.
 
 The phone shots (600x1228) are framed by the page's own `.shot` style, one or
 two per feature. `assets/shots/v3-<n>-<name>.webp` are the Play v2 raw captures
