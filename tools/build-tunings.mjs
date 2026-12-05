@@ -5,8 +5,8 @@
  *
  *   git -C ../guitar-tuner fetch origin
  *   node --experimental-strip-types tools/build-tunings.mjs            # writes tunings/, sitemap.xml
+ *   node --experimental-strip-types tools/build-tunings.mjs --report   # and prints every page's title, H1, meta and keys
  *   node --experimental-strip-types tools/build-tunings.mjs --check    # exit 1 if anything is stale
- *   node --experimental-strip-types tools/build-tunings.mjs --all      # every library tuning, not just ONLY below
  *
  * Reads the app as build-visuals.mjs does (app-source.mjs: origin/release/48
  * by git archive, or --app <checkout>) and draws with the same chord diagram
@@ -26,10 +26,19 @@
  *
  * WHICH KEYS (the one rule this script adds; nothing in the app picks keys
  * for a tuning):
- *  1. home: the root of the chord the open strings sound, if they sound a
- *     major or minor triad (Open G → G, Open D minor → D minor); otherwise
- *     the lowest string (DADGAD → D, Drop D → D, Standard → E). A minor triad
- *     makes every key on the page minor.
+ *  1. home, the first of these that applies:
+ *     - the chord the tuning's name gives: Open G6 → G, Open Gsus2 → G,
+ *       Open D minor → D minor, Dsus2 → D;
+ *     - for the standard and dropped families, the lowest string
+ *       (Standard → E, Drop D → D);
+ *     - the chord the open strings sound (not for evenly spaced tunings): a major or minor triad among
+ *       them (C G D G B D → G), or a suspended or bare-fifth chord that is
+ *       all of them (DADGAD → D, Sawmill → G). Of several roots, the bass,
+ *       then the one more strings sound, then the one whose key the engine
+ *       plays most easily;
+ *     - evenly spaced tunings, and anything else: the lowest string
+ *       (All Fourths → E, Tritones → C).
+ *     A minor home makes every key on the page minor.
  *  2. up to two more keys whose tonic is another open string, ranked by the
  *     mean engine score of the first shape of each of the key's six triads;
  *     a key is kept only if that mean is within KEY_SLACK of home's and
@@ -52,7 +61,6 @@ import { esc, makeDrawing, shapeText } from './chord-svg.mjs';
 
 const argv = process.argv.slice(2);
 const CHECK = argv.includes('--check');
-const ALL = argv.includes('--all');
 const { appCommit, imp } = loadApp('build-tunings', argv);
 
 const { COLOR, KEY_ROLE } = await imp('src/theme.ts');
@@ -61,7 +69,7 @@ const { dotFill } = await imp('src/features/songwriter/diagramColors.ts');
 const { TUNING_LIBRARY, byCategory, midiToFreq, spellMidi, offsetsFromStandard } = await imp('src/features/tuner/tuningLibrary.ts');
 const { STRING_NAMES, raisesSentence } = await imp('src/features/tuner/stringSafety.ts');
 const { resolveTuning } = await imp('src/tunings.ts');
-const { diatonicChords, diatonicSusChords, mod12 } = await imp('src/features/songwriter/musicTheory.ts');
+const { diatonicChords, diatonicSusChords, mod12, parseChordSymbol } = await imp('src/features/songwriter/musicTheory.ts');
 const { findVoicings } = await imp('src/features/songwriter/voicings.ts');
 
 const { chordSvg, resetIds } = makeDrawing({ COLOR, KEY_ROLE, ROLE_FILL, dotFill });
@@ -71,8 +79,6 @@ const fail = (msg) => { console.error(`build-tunings: ${msg}`); process.exit(1);
 /* Settings                                                            */
 /* ------------------------------------------------------------------ */
 
-/** the pilot: the pages built until the owner approves the rest */
-const ONLY = ['Standard', 'Drop D', 'DADGAD', 'Open D', 'Open G'];
 const ORIGIN = 'https://sitkastrings.com';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.woodyb.sitka';
 const APP_STORE = 'https://apps.apple.com/app/id6831754181';
@@ -121,35 +127,62 @@ const listWords = (xs) => (xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).joi
 /* The keys a tuning suits                                             */
 /* ------------------------------------------------------------------ */
 
+/** the chord a tuning's name gives: "Open G6" → G, "Open D minor" → D minor, "Dsus2" → D; null when the name names none */
+function namedChord(name) {
+  const m = name.match(/^Open ([A-G][♯♭]?)(sus2|sus4|5|6| minor)?$/) ?? name.match(/^([A-G][♯♭]?)(sus2|sus4)$/);
+  if (!m) return null;
+  return { root: parseChordSymbol(m[1]).root, minor: m[2] === ' minor', how: 'name' };
+}
+
+/** the open strings' chord: a major or minor triad among them, or a suspended / bare-fifth chord that is all of them */
 function openChord(midi) {
+  const count = (pc) => midi.filter((m) => mod12(m) === pc).length;
+  const bass = mod12(midi[0]);
   const pcs = [...new Set(midi.map(mod12))];
-  for (const r of pcs) {
-    const rel = pcs.map((p) => mod12(p - r)).sort((a, b) => a - b).join(',');
-    if (rel === '0,4,7') return { root: r, minor: false };
-    if (rel === '0,3,7') return { root: r, minor: true };
-  }
-  return null;
+  const has = (r, iv) => pcs.includes(mod12(r + iv));
+  /* the bass first, then the root more strings sound */
+  const order = (roots) => roots.sort((a, b) => (b === bass) - (a === bass) || count(b) - count(a));
+  const triads = order(pcs.filter((r) => has(r, 7) && (has(r, 4) || has(r, 3))));
+  if (triads.length) { const r = triads[0]; return [{ root: r, minor: !has(r, 4), how: 'triad' }]; }
+  const sus = order(pcs.filter((r) => has(r, 7) && pcs.every((p) => [0, 2, 5, 7].includes(mod12(p - r)))));
+  /* a tie on bass and count is left to the engine (suitedKeys) */
+  return sus.filter((r) => r === sus[0] || (r !== bass && sus[0] !== bass && count(r) === count(sus[0]))).map((r) => ({ root: r, minor: false, how: 'sus' }));
+}
+
+/**
+ * home: the chord the name gives; for the standard and dropped families,
+ * the lowest string; else the open strings' chord; else the lowest string.
+ */
+function homeOf(def, rate) {
+  const named = namedChord(def.name);
+  if (named) return named;
+  if (def.category === 'standard' || def.category === 'dropped') return { root: mod12(def.midi[0]), minor: false, how: 'bass' };
+  /* evenly spaced (All Fourths, Major Thirds, Tritones): no chord is home, whatever triad falls among the strings */
+  const gaps = def.midi.slice(1).map((m, i) => m - def.midi[i]);
+  if (gaps.every((g) => g === gaps[0])) return { root: mod12(def.midi[0]), minor: false, how: 'even' };
+  const cands = openChord(def.midi);
+  if (!cands.length) return { root: mod12(def.midi[0]), minor: false, how: 'bass' };
+  return cands.map((c) => ({ ...c, r: rate(c.root, c.minor) ?? -Infinity })).sort((a, b) => b.r - a.r)[0];
 }
 
 function suitedKeys(def, strings) {
-  const chord = openChord(def.midi);
-  const minor = chord?.minor ?? false;
-  const mode = minor ? 'Aeolian' : 'Ionian';
-  const home = chord ? chord.root : mod12(def.midi[0]);
-  const triadsOf = (tonic) => diatonicChords(tonic, mode).filter((c) => c.quality !== 'dim');
-  const rate = (tonic) => {
-    const s = triadsOf(tonic).map((c) => findVoicings(c, strings, { limit: 1 })[0]?.score);
+  const modeOf = (minor) => (minor ? 'Aeolian' : 'Ionian');
+  const rate = (tonic, minor) => {
+    const s = diatonicChords(tonic, modeOf(minor)).filter((c) => c.quality !== 'dim').map((c) => findVoicings(c, strings, { limit: 1 })[0]?.score);
     return s.some((x) => x === undefined) ? null : s.reduce((a, b) => a + b, 0) / s.length;
   };
-  const homeRate = rate(home);
+  const home = homeOf(def, rate);
+  const { minor } = home;
+  const mode = modeOf(minor);
+  const homeRate = rate(home.root, minor);
   if (homeRate === null) fail(`${def.name}: a triad of its home key has no shape`);
   const others = [...new Set(def.midi.map(mod12))]
-    .filter((pc) => pc !== home)
-    .map((tonic) => ({ tonic, r: rate(tonic) }))
+    .filter((pc) => pc !== home.root)
+    .map((tonic) => ({ tonic, r: rate(tonic, minor) }))
     .filter((k) => k.r !== null && k.r >= homeRate - KEY_SLACK)
     .sort((a, b) => b.r - a.r || a.tonic - b.tonic)
     .slice(0, 2);
-  return [{ tonic: home, r: homeRate }, ...others].map((k) => ({ tonic: k.tonic, mode, minor, rate: k.r }));
+  return [{ tonic: home.root, r: homeRate }, ...others].map((k) => ({ tonic: k.tonic, mode, minor, rate: k.r, how: home.how }));
 }
 
 /* ------------------------------------------------------------------ */
@@ -184,7 +217,7 @@ function howToTune(def, names) {
   if (off.every((o) => o === off[0])) return `From standard, tune all six strings ${off[0] < 0 ? 'down' : 'up'} ${stepWords(Math.abs(off[0]))}.`;
   const moves = off.map((o, i) => (o === 0 ? null : `the ${STRING_NAMES[i]} ${o < 0 ? 'down' : 'up'} ${stepWords(Math.abs(o))}, to ${names[i]}`)).filter(Boolean);
   const kept = off.filter((o) => o === 0).length;
-  return `From standard, tune ${listWords(moves)}.${kept ? ` The other ${kept === 1 ? 'string stays' : `${kept} strings stay`} where ${kept === 1 ? 'it is' : 'they are'}.` : ''}`;
+  return `From standard, tune ${listWords(moves)}.${kept ? ` The other ${kept === 1 ? 'string stays' : `${NUMBER_WORDS[kept]} strings stay`} where ${kept === 1 ? 'it is' : 'they are'}.` : ''}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -362,23 +395,23 @@ function tuningPage(def, built) {
 </main>
 
 ` + footer;
-  return { html, title, description, h1: h1Of(def), drawn, keys: keyWords };
+  return { html, title, description, h1: h1Of(def), drawn, keys: keyWords, home: keyName(keys[0], sets[0]), how: keys[0].how };
 }
 
+/** one template for every tuning page (the owner, 2026-12-05); the library's "why" line stays in the body */
+const META_MAX = 160;
 function descriptionOf(def, drawn, keys, sets) {
   const keyWords = listWords(keys.map((k, i) => keyShort(k, sets[i])));
-  const lead = `${def.name === 'Standard' ? 'Standard' : ascii(def.name)} tuning chords (${ascii(def.notes)}): ${drawn} chord diagrams in ${keyWords}, easiest shape first.`;
-  /* the library's own line makes each one unique: whole if it fits in 160, else its first sentence */
-  const note = def.note ? [def.note, def.note.split(/(?<=\.) /)[0]] : [];
-  for (const n of note) if (`${lead} ${n}`.length <= 160) return `${lead} ${n}`;
-  return lead;
+  const name = def.name === 'Standard' ? 'Standard tuning' : ascii(def.name);
+  const d = `${name} chords (${ascii(def.notes)}): ${drawn} chord diagrams in ${keyWords}, easiest shape first, plus how to tune to it.`;
+  if (d.length >= META_MAX) fail(`${def.name}: the meta description is ${d.length} characters, the limit is under ${META_MAX}`);
+  return d;
 }
 
 function relatedOf(def, built) {
   const same = byCategory(def.category).filter((t) => t.name !== def.name && built.has(t.name));
   const pick = [...same.filter((t) => t.common), ...same.filter((t) => !t.common)].slice(0, 4);
-  /* until every page exists, top up from the pages that do */
-  if (pick.length < 3) for (const t of TUNING_LIBRARY) if (pick.length < 3 && t.name !== def.name && built.has(t.name) && !pick.includes(t)) pick.push(t);
+  if (pick.length < 3) fail(`${def.name}: only ${pick.length} related tunings in its family`);
   return pick;
 }
 
@@ -423,7 +456,7 @@ function indexPage(built) {
 /* Build and write                                                     */
 /* ------------------------------------------------------------------ */
 
-const chosen = ALL ? TUNING_LIBRARY : ONLY.map((n) => TUNING_LIBRARY.find((t) => t.name === n) ?? fail(`no tuning called ${n} in the library`));
+const chosen = TUNING_LIBRARY;
 const built = new Set(chosen.map((t) => t.name));
 const slugs = new Set();
 const files = new Map();
@@ -453,6 +486,14 @@ files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns=
 const robots = fs.readFileSync(path.join(SITE, 'robots.txt'), 'utf8');
 if (!robots.includes(`Sitemap: ${ORIGIN}/sitemap.xml`)) fail('robots.txt does not name the sitemap');
 
+/* every /tunings/ link on the landing page must be a page written here */
+{
+  const home = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const links = [...home.matchAll(/href="(\/tunings\/[^"#]*)"/g)].map((m) => m[1]);
+  const missing = links.filter((l) => !files.has(`${l.slice(1)}index.html`));
+  if (missing.length) fail(`index.html links to ${missing.join(', ')}, which this script does not write`);
+}
+
 /* the page weight */
 for (const [f, html] of files) {
   const kb = Buffer.byteLength(html) / 1024;
@@ -476,3 +517,7 @@ if (CHECK) {
   for (const [f, html] of files) console.log(`  ${f.padEnd(34)} ${(Buffer.byteLength(html) / 1024).toFixed(1).padStart(6)} KB`);
 }
 if (argv.includes('--report')) for (const r of report) console.log(`\n${r.path}\n  title: ${r.title}\n  h1:    ${r.h1}\n  meta:  ${r.description} (${r.description.length})${r.keys ? `\n  keys:  ${r.keys}; ${r.drawn} diagrams` : ''}`);
+if (argv.includes('--table')) {
+  console.log('\n| slug | title | home key (by) | keys | diagrams | meta length |\n|---|---|---|---|---|---|');
+  for (const r of report.slice(1)) console.log(`| ${r.path.split('/')[2]} | ${r.title} | ${r.home} (${r.how}) | ${r.keys} | ${r.drawn} | ${r.description.length} |`);
+}

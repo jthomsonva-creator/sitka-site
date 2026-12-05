@@ -31,10 +31,11 @@ figures (`tools/app-source.mjs`) and with the same chord diagram
 (`tools/chord-svg.mjs`). Shapes come from `findVoicings`, tunings from
 `TUNING_LIBRARY`, the caution from `raisesSentence`; the one rule the script
 adds, which keys a tuning suits, is described at the top of the file. It also
-writes `sitemap.xml`. Do not edit the generated files by hand.
+writes `sitemap.xml`, and fails if a `/tunings/` link on the landing page
+is not a page it writes. Do not edit the generated files by hand.
 
-    node --experimental-strip-types tools/build-tunings.mjs           # the pilot five
-    node --experimental-strip-types tools/build-tunings.mjs --all     # every tuning
+    node --experimental-strip-types tools/build-tunings.mjs           # every tuning, the index, sitemap.xml
+    node --experimental-strip-types tools/build-tunings.mjs --table   # and a table: slug, title, home key
     node --experimental-strip-types tools/build-tunings.mjs --check   # exit 1 if stale
 
 ## Layout
