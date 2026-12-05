@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://sitkastrings.com/sitemap.xml
