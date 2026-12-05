@@ -23,13 +23,31 @@ The script fails if a hand-written tuning count on the page differs from
 the app's library, or if the ranker no longer returns the shapes the
 words in "The details" were written about.
 
+## The tuning pages
+
+`/tunings/` and one chord-chart page per tuning (`/tunings/<slug>/`) are
+written whole by `tools/build-tunings.mjs`, from the same app tree as the
+figures (`tools/app-source.mjs`) and with the same chord diagram
+(`tools/chord-svg.mjs`). Shapes come from `findVoicings`, tunings from
+`TUNING_LIBRARY`, the caution from `raisesSentence`; the one rule the script
+adds, which keys a tuning suits, is described at the top of the file. It also
+writes `sitemap.xml`, and fails if a `/tunings/` link on the landing page
+is not a page it writes. Do not edit the generated files by hand.
+
+    node --experimental-strip-types tools/build-tunings.mjs           # every tuning, the index, sitemap.xml
+    node --experimental-strip-types tools/build-tunings.mjs --table   # and a table: slug, title, home key
+    node --experimental-strip-types tools/build-tunings.mjs --check   # exit 1 if stale
+
 ## Layout
 
     index.html          the landing page
     privacy/index.html  the privacy policy, served at /privacy/
     404.html            GitHub Pages serves this for unknown paths
     assets/site.css     the shared palette and base type (the app's theme.ts)
-    tools/              build-visuals.mjs and contrast.mjs (authoring only)
+    tunings/            generated chord-chart pages (build-tunings.mjs)
+    sitemap.xml         generated, named in robots.txt
+    assets/tunings.css  the tuning pages' styles
+    tools/              build-visuals.mjs, build-tunings.mjs, contrast.mjs (authoring only)
     assets/mark.png     the tuning-fork mark (adaptive icon foreground)
     assets/icon.png     1024x1024 app icon, used for link previews
     assets/favicon.png  48x48

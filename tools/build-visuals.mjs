@@ -43,38 +43,12 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL, fileURLToPath } from 'node:url';
-import { execSync, execFileSync } from 'node:child_process';
-import os from 'node:os';
+import { loadApp, SITE } from './app-source.mjs';
+import { esc, r1, FONT, makeDrawing, shapeText } from './chord-svg.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const SITE = path.resolve(here, '..');
 const argv = process.argv.slice(2);
-const argOf = (n, d) => { const i = argv.indexOf(`--${n}`); return i < 0 ? d : argv[i + 1]; };
 const CHECK = argv.includes('--check');
-const APP_DIR = argOf('app', null);
-const REPO = path.resolve(SITE, argOf('repo', '../guitar-tuner'));
-const REF = argOf('ref', 'origin/release/48');
-const git = (args, cwd) => execSync(`git ${args}`, { cwd, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
-
-let APP, appCommit;
-if (APP_DIR) {
-  APP = path.resolve(SITE, APP_DIR);
-  try { appCommit = `${git('rev-parse --abbrev-ref HEAD', APP)} ${git('rev-parse --short HEAD', APP)} (working tree)`; } catch { appCommit = 'unknown commit'; }
-} else {
-  let sha;
-  try { sha = git(`rev-parse --short ${REF}`, REPO); } catch { console.error(`build-visuals: no ${REF} in ${REPO}`); process.exit(1); }
-  APP = fs.mkdtempSync(path.join(os.tmpdir(), 'sitka-app-'));
-  // only what the figures import: the source and the rhyme dictionary
-  const tarPath = path.join(APP, 'app.tar');
-  execFileSync('git', ['archive', '--format=tar', '-o', tarPath, REF, 'src', 'assets/rhyme'], { cwd: REPO });
-  execFileSync('tar', ['-xf', 'app.tar'], { cwd: APP }); // relative: GNU tar reads 'C:' as a remote host
-  fs.rmSync(tarPath);
-  appCommit = `${REF} ${sha}`;
-  process.on('exit', () => { try { fs.rmSync(APP, { recursive: true, force: true }); } catch { /* temp */ } });
-}
-
-const imp = (rel) => import(pathToFileURL(path.join(APP, rel)).href);
+const { APP, appCommit, imp, argOf } = loadApp('build-visuals', argv);
 
 const { COLOR, KEY_ROLE } = await imp('src/theme.ts');
 const { ROLE_FILL } = await imp('src/features/scales/neckDots.ts');
@@ -96,80 +70,10 @@ const { createRhymeIndex } = await imp('src/features/songwriter/rhyme.ts');
 
 const fail = (msg) => { console.error(`build-visuals: ${msg}`); process.exit(1); };
 if (typeof spellNote !== 'function') fail('the app has no spellNote (theory.ts): it predates STUDY spelling notes by degree; build from origin/release/48');
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const r1 = (n) => Math.round(n * 10) / 10;
 
-/* ------------------------------------------------------------------ */
-/* Palette — the app's tokens, under the names the drawings use        */
-/* ------------------------------------------------------------------ */
+/* the palette, svgOpen and the chord diagram: chord-svg.mjs, shared with build-tunings.mjs */
+const { C, svgOpen, chordSvg } = makeDrawing({ COLOR, KEY_ROLE, ROLE_FILL, dotFill });
 
-const C = {
-  string: COLOR.patinaDim,   // strings: aged, quiet
-  fret: COLOR.bezel,         // fret wires: the copper frame
-  nut: COLOR.live,           // the nut: pale spruce
-  inlay: COLOR.bezelDim,     // inlay dots: barely there
-  figure: COLOR.inkFaint,    // fret numbers
-  open: COLOR.inkDim,        // open-string rings and mutes
-  path: COLOR.bezelMid,      // a run's line through its notes
-  dotText: COLOR.ground,     // text on a dot
-  root: KEY_ROLE.root,       // copper
-  tone: KEY_ROLE.third,      // cream (ink)
-  passing: ROLE_FILL.passing,
-  blue: ROLE_FILL.blue,
-  bar: COLOR.bezelLit,
-};
-
-const FONT = `font-family="Poppins, ui-sans-serif, system-ui, sans-serif"`;
-let idSeq = 0;
-const nextId = (p) => `${p}-${++idSeq}`;
-
-function svgOpen(w, h, title, desc, cls = '') {
-  const id = nextId('v');
-  return {
-    open: `<svg class="viz ${cls}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-labelledby="${id}-t ${id}-d" xmlns="http://www.w3.org/2000/svg">` +
-      `<title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(desc)}</desc>`,
-    close: '</svg>',
-  };
-}
-
-/* ------------------------------------------------------------------ */
-/* A chord diagram — vertical, low string left, as the app's           */
-/* ChordDiagram draws it                                               */
-/* ------------------------------------------------------------------ */
-
-function chordSvg(v, rootPc, title) {
-  const W = 140, H = 150, x0 = 24, dx = 19, y0 = 32, dy = 27, rows = 4, n = v.frets.length;
-  const xs = (s) => x0 + s * dx;
-  const right = xs(n - 1);
-  const { open, close } = svgOpen(W, H, title, `Frets low string to high: ${v.frets.map((f) => (f === null ? 'x' : f)).join('-')}. Root notes copper, other chord tones cream.`, 'chord');
-  const out = [open];
-  const top = v.atNut ? 0 : v.position - 1;  // fret number of the line at y0
-  // muted / open markers
-  v.frets.forEach((f, s) => {
-    if (f === null) out.push(`<path d="M${xs(s) - 4} ${y0 - 18}l8 8m0 -8l-8 8" stroke="${C.open}" stroke-width="1.6" fill="none"/>`);
-    else if (f === 0) out.push(`<circle cx="${xs(s)}" cy="${y0 - 14}" r="4.2" stroke="${C.open}" stroke-width="1.6" fill="none"/>`);
-  });
-  // nut or position number
-  if (v.atNut) out.push(`<rect x="${xs(0) - 2}" y="${y0 - 3}" width="${right - xs(0) + 4}" height="4" fill="${C.nut}"/>`);
-  else out.push(`<text x="${x0 - 12}" y="${y0 + dy / 2 + 4}" fill="${C.figure}" font-size="11" text-anchor="middle" ${FONT}>${v.position}</text>`);
-  // frets and strings
-  for (let r = v.atNut ? 1 : 0; r <= rows; r++) out.push(`<line x1="${xs(0)}" y1="${y0 + r * dy}" x2="${right}" y2="${y0 + r * dy}" stroke="${C.fret}" stroke-width="1.2"/>`);
-  for (let s = 0; s < n; s++) out.push(`<line x1="${xs(s)}" y1="${y0}" x2="${xs(s)}" y2="${y0 + rows * dy}" stroke="${C.string}" stroke-width="1.2"/>`);
-  const yOf = (f) => y0 + (f - top - 0.5) * dy;
-  // barre: cream, under its dots
-  if (v.barre) {
-    const b = v.barre;
-    out.push(`<rect x="${xs(b.from) - 7}" y="${yOf(b.fret) - 7}" width="${xs(b.to) - xs(b.from) + 14}" height="14" rx="7" fill="${dotFill(null, rootPc)}"/>`);
-  }
-  v.frets.forEach((f, s) => {
-    if (!f) return;
-    out.push(`<circle cx="${xs(s)}" cy="${yOf(f)}" r="7" fill="${dotFill(v.midi[s], rootPc)}"/>`);
-  });
-  out.push(close);
-  return out.join('');
-}
-
-const shapeText = (v) => v.frets.map((f) => (f === null ? 'x' : f)).join('-');
 const FINGERS_WORD = ['none', 'one', 'two', 'three', 'four'];
 const fingersUsed = (v) => new Set(v.fingers.filter((f) => f && f > 0)).size;
 const notesText = (v, flats) => v.midi.map((m) => (m === null ? '·' : noteName(mod12(m), flats))).join(' ');
