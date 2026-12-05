@@ -29,15 +29,14 @@
  *  1. home, the first of these that applies:
  *     - the chord the tuning's name gives: Open G6 → G, Open Gsus2 → G,
  *       Open D minor → D minor, Dsus2 → D;
- *     - for the standard and dropped families, the lowest string
- *       (Standard → E, Drop D → D);
- *     - the chord the open strings sound (not for evenly spaced tunings): a major or minor triad among
- *       them (C G D G B D → G), or a suspended or bare-fifth chord that is
+ *     - for the standard, dropped and other families, the lowest string
+ *       (Standard → E, Drop D → D, C G D G B D → C, All Fourths → E);
+ *     - the chord the open strings sound: a major or minor triad among
+ *       them (C F C F A F → F), or a suspended or bare-fifth chord that is
  *       all of them (DADGAD → D, Sawmill → G). Of several roots, the bass,
  *       then the one more strings sound, then the one whose key the engine
  *       plays most easily;
- *     - evenly spaced tunings, and anything else: the lowest string
- *       (All Fourths → E, Tritones → C).
+ *     - otherwise the lowest string.
  *     A minor home makes every key on the page minor.
  *  2. up to two more keys whose tonic is another open string, ranked by the
  *     mean engine score of the first shape of each of the key's six triads;
@@ -69,7 +68,7 @@ const { dotFill } = await imp('src/features/songwriter/diagramColors.ts');
 const { TUNING_LIBRARY, byCategory, midiToFreq, spellMidi, offsetsFromStandard } = await imp('src/features/tuner/tuningLibrary.ts');
 const { STRING_NAMES, raisesSentence } = await imp('src/features/tuner/stringSafety.ts');
 const { resolveTuning } = await imp('src/tunings.ts');
-const { diatonicChords, diatonicSusChords, mod12, parseChordSymbol } = await imp('src/features/songwriter/musicTheory.ts');
+const { diatonicChords, diatonicSusChords, mod12, parseChordSymbol, chordSymbol } = await imp('src/features/songwriter/musicTheory.ts');
 const { findVoicings } = await imp('src/features/songwriter/voicings.ts');
 
 const { chordSvg, resetIds } = makeDrawing({ COLOR, KEY_ROLE, ROLE_FILL, dotFill });
@@ -106,9 +105,13 @@ function slugOf(name) {
   return name.replace(/♯/g, ' sharp').replace(/♭/g, ' flat').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
+/** for titles and H1s: "Minor" in title case (the owner, 2026-12-05) */
+const titleName = (name) => name.replace(/ minor$/, ' Minor');
+
 function titleOf(def) {
-  const n = ascii(def.name);
+  const n = ascii(titleName(def.name));
   let t;
+  if (def.name === 'Tritones') return 'Tritone Tuning Chords';
   if (def.name === 'Standard') t = `Standard Tuning Chords: Guitar Chord Chart (${compact(def)})`;
   else if (isNoteName(def.name)) t = `${compact(def)} Chords: Chord Chart for ${compact(def)} Tuning`;
   else if (def.category === 'open' || def.category === 'modal') t = `${n} Tuning Chords (${compact(def)})`;
@@ -117,6 +120,8 @@ function titleOf(def) {
 }
 
 function h1Of(def) {
+  if (def.name === 'Tritones') return 'Tritone Tuning Chords';
+  if (def.name.endsWith(' minor')) return `${titleName(def.name)} Tuning Chords`;
   if (def.name === 'Standard' || ((def.category === 'open' || def.category === 'modal') && !isNoteName(def.name))) return `${def.name} Tuning Chords`;
   return `${def.name} Chords`;
 }
@@ -150,16 +155,14 @@ function openChord(midi) {
 }
 
 /**
- * home: the chord the name gives; for the standard and dropped families,
- * the lowest string; else the open strings' chord; else the lowest string.
+ * home: the chord the name gives; for the standard, dropped and other
+ * families, the lowest string; else the open strings' chord; else the lowest string.
  */
 function homeOf(def, rate) {
   const named = namedChord(def.name);
   if (named) return named;
-  if (def.category === 'standard' || def.category === 'dropped') return { root: mod12(def.midi[0]), minor: false, how: 'bass' };
-  /* evenly spaced (All Fourths, Major Thirds, Tritones): no chord is home, whatever triad falls among the strings */
-  const gaps = def.midi.slice(1).map((m, i) => m - def.midi[i]);
-  if (gaps.every((g) => g === gaps[0])) return { root: mod12(def.midi[0]), minor: false, how: 'even' };
+  /* the standard, dropped and other families: the lowest string (the owner, 2026-12-05: C G D G B D is in C, as its note says) */
+  if (def.category === 'standard' || def.category === 'dropped' || def.category === 'other') return { root: mod12(def.midi[0]), minor: false, how: 'bass' };
   const cands = openChord(def.midi);
   if (!cands.length) return { root: mod12(def.midi[0]), minor: false, how: 'bass' };
   return cands.map((c) => ({ ...c, r: rate(c.root, c.minor) ?? -Infinity })).sort((a, b) => b.r - a.r)[0];
@@ -189,8 +192,21 @@ function suitedKeys(def, strings) {
 /* The chords of a key, each with its shapes                           */
 /* ------------------------------------------------------------------ */
 
-function keyChords(key, strings) {
-  const withShapes = (c) => ({ chord: c, shapes: findVoicings(c, strings, { limit: 1 + ALSO_SHAPES }) });
+/**
+ * A tuning whose notes are spelled with sharps (C♯ Standard, Drop B, Open B…)
+ * reads its keys in sharps too (the owner, 2026-12-05): a key whose tonic is
+ * a black key, which the app's prefersFlats spells D♭ or G♭, is respelled
+ * C♯ or F♯. diatonicChords has no sharp option, so each chord's symbol is
+ * rebuilt with the app's chordSymbol(root, quality, flats = false), which
+ * spells from its sharp table: C♯ major's third chord reads Fm, not E♯m.
+ */
+const sharpTuning = (def) => def.notes.includes('♯') && !def.notes.includes('♭');
+const BLACK = new Set([1, 3, 6, 8, 10]);
+
+function keyChords(key, strings, sharp) {
+  const respell = sharp && BLACK.has(key.tonic);
+  const spell = (c) => (respell ? { ...c, symbol: chordSymbol(c.root, c.quality, false) } : c);
+  const withShapes = (c0) => { const c = spell(c0); return { chord: c, shapes: findVoicings(c, strings, { limit: 1 + ALSO_SHAPES }) }; };
   const triads = diatonicChords(key.tonic, key.mode).filter((c) => c.quality !== 'dim').map(withShapes);
   const best = (list, n) => list.map(withShapes).filter((x) => x.shapes.length)
     .sort((a, b) => b.shapes[0].score - a.shapes[0].score || a.chord.degree - b.chord.degree).slice(0, n);
@@ -340,7 +356,7 @@ function tuningPage(def, built) {
   const names = spellMidi(def.midi);
   if (names.join(' ') !== def.notes) fail(`${def.name}: spellMidi gives ${names.join(' ')}, the library says ${def.notes}`);
   const keys = suitedKeys(def, strings);
-  const sets = keys.map((k) => keyChords(k, strings));
+  const sets = keys.map((k) => keyChords(k, strings, sharpTuning(def)));
   const keyWords = listWords(keys.map((k, i) => keyShort(k, sets[i])));
   const drawnBy = new Map();
 
