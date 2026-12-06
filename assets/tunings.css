@@ -15,7 +15,6 @@
 .brand { display: flex; align-items: center; gap: .6rem; text-decoration: none; color: var(--ink); }
 .brand .app-icon { width: 36px; height: 36px; }
 .brand span { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.4rem; line-height: 1; }
-.bar .cta { min-height: 40px; padding: .5rem .9rem; font-size: .7rem; }
 
 /* ---------------- sections and headings (as index.html) ---------------- */
 main.tuning { padding-top: clamp(1.5rem, 5vw, 3rem); }

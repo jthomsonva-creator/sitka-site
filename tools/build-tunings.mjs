@@ -281,7 +281,6 @@ const bar = `<div class="bar">
       <img class="app-icon" src="/assets/icon.png" alt="" width="36" height="36">
       <span>Sitka</span>
     </a>
-    <a class="cta" href="${PLAY}">Get it on Google Play</a>
   </div>
 </div>
 `;
