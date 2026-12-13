@@ -25,7 +25,7 @@ export function loadApp(tool, argv = process.argv.slice(2)) {
   const argOf = (n, d) => { const i = argv.indexOf(`--${n}`); return i < 0 ? d : argv[i + 1]; };
   const APP_DIR = argOf('app', null);
   const REPO = path.resolve(SITE, argOf('repo', '../guitar-tuner'));
-  const REF = argOf('ref', 'origin/release/48');
+  const REF = argOf('ref', 'origin/release/50');
   const git = (args, cwd) => execSync(`git ${args}`, { cwd, stdio: ['ignore', 'pipe', 'pipe'] }).toString().trim();
 
   let APP, appCommit;
