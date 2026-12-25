@@ -328,6 +328,10 @@
   .tier-price { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 1.15rem; color: var(--ink); margin: 0 0 .2rem; }
   .trial { margin: .9rem 0 0; padding: .7rem .8rem; border: 1px dashed var(--copper-mid); border-radius: var(--r-control); font-size: .85rem; line-height: 1.5; color: var(--ink); }
   .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1rem 0 0; padding: 0; list-style: none; }
+  /* 1.52: Start here's weeks (DRAFT 2026-12-25) */
+  .weeks { margin: 0; padding: 0; list-style: none; display: grid; gap: .55rem; }
+  .weeks li { color: var(--ink-dim); line-height: 1.45; }
+  .weeks strong { color: var(--copper); font-weight: 500; margin-right: .35em; }
 </style>
 </head>
 <body>
@@ -433,6 +437,8 @@
       <p>52 tunings, from Standard to open and modal.</p>
       <!-- APPROVED by the owner 2026-11-22 -->
       <p>A few need heavier or special strings, and Sitka tells you which before you tune up.</p>
+      <!-- DRAFT (2026-12-25): added for 1.52 -->
+      <p>New: a chromatic mode for any note, and ukulele tunings with ukulele chord shapes.</p>
     </div>
   </section>
 
@@ -452,6 +458,31 @@
       <li><a href="/tunings/open-g/">Open G</a></li>
       <li><a href="/tunings/">All 52 tunings</a></li>
     </ul>
+  </section>
+
+  <!--
+    1.52 — START HERE. DRAFT (2026-12-25), every word, for the owner's approval.
+    The weeks are the app's (src/content/startHereWords.ts, approved 2026-12-24).
+    Publish only once 1.52 is live in both stores.
+  -->
+  <section class="feat" id="start-here">
+    <p class="eyebrow">Start here <span class="tag">New</span></p>
+    <h2>New to guitar, and no idea where to begin?</h2>
+    <div class="panel">
+      <p class="sub-h">Six weeks, about 18 minutes a session</p>
+      <ol class="weeks">
+        <li><strong>Week 1.</strong> Tune, hold the guitar, and your first two chords, A and D</li>
+        <li><strong>Week 2.</strong> Add E, strum the beat, and your first scored notes</li>
+        <li><strong>Week 3.</strong> The minor chords and up strums</li>
+        <li><strong>Week 4.</strong> G and C, the stretch week</li>
+        <li><strong>Week 5.</strong> A tempo ladder and a first solo</li>
+        <li><strong>Week 6.</strong> Your first song, written and played with the band</li>
+      </ol>
+    </div>
+    <div class="feat-body">
+      <p>Each session uses tools already in Sitka. Sitka listens to single notes and tells you honestly what it heard; for chords, you check yourself.</p>
+      <p>No streaks, no account, and all of it is free.</p>
+    </div>
   </section>
 
   <section class="feat" id="chords">
@@ -593,6 +624,8 @@
       <p>Short licks written for Sitka, placed on your neck in any key and tuning. Sitka follows each note as you play.</p>
       <!-- APPROVED by the owner 2026-11-23: the generator line; the card stays at two lines -->
       <p>Link licks into chains, or make new ones on your phone, no internet needed.</p>
+      <!-- DRAFT (2026-12-25): added for 1.52 -->
+      <p>New: every lick shows its key and scale, and Over the chords colors each note by its job as the band changes chords.</p>
     </div>
   </section>
 
@@ -737,6 +770,11 @@
         <p>Meters, subdivisions and tap tempo, and a band built in.</p>
       </div>
       <div class="panel">
+        <h3>Left-handed</h3>
+        <!-- DRAFT (2026-12-25): added for 1.52 -->
+        <p>Every neck and chord diagram drawn for a left-handed guitar, with one switch in Setup.</p>
+      </div>
+      <div class="panel">
         <h3>Voice trainer</h3>
         <p>Sing to a reference note and get three numbers: time in tune, sharp or flat, and how long you took to find it.</p>
         <p>Every exercise stays inside your range.</p>
@@ -782,6 +820,8 @@
         <p class="tier-line">New: the chord map, in Standard tuning.</p>
         <!-- DRAFT (2026-12-13): added for 1.50 -->
         <p class="tier-line">New in 1.50: the band&rsquo;s Straight groove and the Swell pad.</p>
+        <!-- DRAFT (2026-12-25): added for 1.52 -->
+        <p class="tier-line">New in 1.52: Start here, the six-week path for beginners, plus chromatic mode, ukulele tunings and left-handed mode.</p>
       </div>
       <div class="tier">
         <h3>One-time unlock</h3>
