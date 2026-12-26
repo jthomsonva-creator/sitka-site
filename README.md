@@ -49,7 +49,7 @@ is not a page it writes. Do not edit the generated files by hand.
     assets/tunings.css  the tuning pages' styles
     tools/              build-visuals.mjs, build-tunings.mjs, contrast.mjs (authoring only)
     assets/mark.png     the tuning-fork mark (adaptive icon foreground)
-    assets/icon.png     1024x1024 app icon, used for link previews
+    assets/icon.png     144x144 app icon (the wood pick), shown at 36px in the header
     assets/favicon.png  48x48
     CNAME               the custom domain — do not delete, see below
     .nojekyll           skip Jekyll; this is plain HTML
