@@ -302,7 +302,6 @@ const footer = `<footer>
       <a href="/tunings/">Tunings</a>
       <a href="${PLAY}">Google Play</a>
       <a href="${APP_STORE}">App Store</a>
-      <a href="https://www.instagram.com/sitkastrings/">Instagram</a>
       <a href="/#feedback">Feedback</a>
       <a href="/privacy/">Privacy</a>
     </nav>
